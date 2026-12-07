@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earthquake Near Me — QuakeLive</title>
+<meta name="description" content="Find the recorded earthquakes nearest to you: one tap, real distances from the USGS week feed, no location stored, plus saved places that re-check automatically.">
+<link rel="canonical" href="https://quakelive.pages.dev/near-me/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuakeLive">
+<meta property="og:title" content="Earthquake Near Me — QuakeLive">
+<meta property="og:description" content="Find the recorded earthquakes nearest to you: one tap, real distances from the USGS week feed, no location stored, plus saved places that re-check automatically.">
+<meta property="og:url" content="https://quakelive.pages.dev/near-me/">
+<meta property="og:image" content="https://quakelive.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Earthquake Near Me — QuakeLive">
+<meta name="twitter:description" content="Find the recorded earthquakes nearest to you: one tap, real distances from the USGS week feed, no location stored, plus saved places that re-check automatically.">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"QuakeLive","url":"https://quakelive.pages.dev/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "QuakeLive", "item": "https://quakelive.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Earthquake Near Me", "item": "https://quakelive.pages.dev/near-me/"}]}</script>
+</head>
+<body data-feed="week">
+<header class="site-head"><div class="head-in">
+<a class="brand" href="/"><span class="logo-mark">Q</span>Quake<span>Live</span></a>
+<nav><a href="/">Live Map</a><a href="/biggest/">Biggest</a><a href="/near-me/">Near Me</a><a href="/magnitude/">Magnitude Guide</a><a href="/largest-earthquakes/">Largest Ever</a><a href="/safety/">Safety</a><a href="/faq/">FAQ</a><a href="/about/">About</a></nav>
+</div></header>
+<main>
+<div class="ad-slot leader-slot" data-slot="page-top"></div>
+
+<section class="hero"><p class="kicker">Near me · No location stored</p><h1>Earthquakes <span>near you</span></h1>
+<p class="lede">Tap the button, share your location with your browser once, and see the week's recorded events sorted by distance from you. Nothing is stored and nothing is sent anywhere — the sorting happens on your device.</p></section>
+
+<div class="map-wrap"><canvas data-map width="1080" height="540" aria-label="World map of recorded earthquakes"></canvas></div>
+<div class="legend"><span><span class="dot" style="background:#F9A825"></span>Under 4.5 / minor</span><span><span class="dot" style="background:#FB8C00"></span>4.5–5.4</span><span><span class="dot" style="background:#DD2C00"></span>5.5–6.4</span><span><span class="dot" style="background:#B71C1C"></span>6.5–7.4</span><span><span class="dot" style="background:#6A1B9A"></span>7.5+</span><span class="small">Map: self-drawn dotted world outline — no external map tiles.</span></div>
+<p class="dict-status" data-status role="status">Loading live data from USGS…</p>
+
+<p><button class="btn" type="button" data-near-me>Near me</button></p><div data-near-results></div>
+<div class="ad-slot" data-slot="page-mid"></div>
+
+<section><h2>Saved places — latest near my places</h2>
+<p>Save a place once and QuakeLive re-checks the live feed for the latest event near it, every time you visit. Places are stored only in this browser (localStorage) — nothing is uploaded.</p>
+<div class="controls">
+<label class="fld">Seismic city <select data-city-select></select></label>
+<label class="fld">Or name a place picked on the map <input type="text" data-place-name maxlength="60" placeholder="e.g. Home"></label>
+</div>
+<p class="small" data-picked>Tip: click the map to pick a point, name it, then save.</p>
+<p><button class="btn" type="button" data-save-place>Save place</button></p>
+<div class="steps" data-saved-places></div>
+</section>
+
+<div class="ad-slot" data-slot="page-bottom"></div>
+</main>
+<section class="sisters"><h2>Related sites</h2><div class="sister-grid"><a class="sister-card" style="--sc:#283593" href="https://eta-atlas.pages.dev"><span class="sister-mark">E</span><span class="sister-body"><strong>ETA Atlas</strong><span>ETA, ESTA & ETIAS checker</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#00695C" href="https://arrival-atlas.pages.dev"><span class="sister-mark">A</span><span class="sister-body"><strong>Arrival Atlas</strong><span>Digital arrival forms guide</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#6A1B9A" href="https://canipackit.pages.dev"><span class="sister-mark">C</span><span class="sister-body"><strong>CanIPackIt</strong><span>Food & customs packing checker</span></span><span class="sister-go">Open →</span></a></div></section>
+
+<footer class="site-foot"><div class="site-foot-in">
+<p><strong>QuakeLive</strong> — what just shook, and near you. Live data from USGS, checked 7 December 2026.</p>
+<p class="foot-note">QuakeLive reports earthquakes already recorded and published by the U.S. Geological Survey (USGS). It does not predict earthquakes — nobody can. Times, magnitudes and locations are USGS figures and may be revised by USGS after first publication.</p>
+<p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/safety/">Safety</a> · <a href="/#all-our-websites">All our websites</a></p>
+</div></footer>
+<script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/quake-core.js" defer></script>
+<script src="/assets/js/world-data.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+</body></html>

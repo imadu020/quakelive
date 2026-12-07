@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuakeLive — Live Earthquake Map: What Just Shook, and Near You</title>
+<meta name="description" content="Live earthquake map from USGS data: the latest recorded quakes worldwide, plotted on a self-drawn world map, with filters, a biggest-quakes board, near-me distances and saved places. Free, no sign-up. We report recorded events — nobody can predict earthquakes.">
+<link rel="canonical" href="https://quakelive.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuakeLive">
+<meta property="og:title" content="QuakeLive — Live Earthquake Map: What Just Shook, and Near You">
+<meta property="og:description" content="Live earthquake map from USGS data: the latest recorded quakes worldwide, plotted on a self-drawn world map, with filters, a biggest-quakes board, near-me distances and saved places. Free, no sign-up. We report recorded events — nobody can predict earthquakes.">
+<meta property="og:url" content="https://quakelive.pages.dev/">
+<meta property="og:image" content="https://quakelive.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QuakeLive — Live Earthquake Map: What Just Shook, and Near You">
+<meta name="twitter:description" content="Live earthquake map from USGS data: the latest recorded quakes worldwide, plotted on a self-drawn world map, with filters, a biggest-quakes board, near-me distances and saved places. Free, no sign-up. We report recorded events — nobody can predict earthquakes.">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"QuakeLive","url":"https://quakelive.pages.dev/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where does QuakeLive's data come from?", "acceptedAnswer": {"@type": "Answer", "text": "Directly from the U.S. Geological Survey (USGS) public GeoJSON feeds \u2014 the past-day, past-week and past-month summaries \u2014 fetched by your browser when the page loads and refreshed every five minutes. If a feed is unreachable, the site says so plainly and offers a retry instead of showing stale or invented data."}}, {"@type": "Question", "name": "Can QuakeLive predict earthquakes?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 and neither can anyone else. No scientist, agency or website can predict the time, place and magnitude of a future earthquake. QuakeLive reports earthquakes that have already been recorded by USGS instruments, and says so on every page."}}, {"@type": "Question", "name": "Why did a magnitude change after I first saw it?", "acceptedAnswer": {"@type": "Answer", "text": "USGS routinely revises magnitudes, depths and locations as more seismometer data arrives. The figure here is the latest USGS figure at the moment the feed was fetched."}}, {"@type": "Question", "name": "What does the tsunami flag mean?", "acceptedAnswer": {"@type": "Answer", "text": "USGS sets a tsunami flag on some events where its systems indicate a possible tsunami. It is a flag to check official local warnings \u2014 follow your local authorities and official tsunami warning centres for instructions, not this website."}}, {"@type": "Question", "name": "Does 'Near me' track me?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your location is requested only when you tap the Near me button, is used in your browser only to sort recorded events by distance, and is never stored or sent anywhere by this site."}}, {"@type": "Question", "name": "Is QuakeLive free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 completely free, no account, no sign-up."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "QuakeLive", "url": "https://quakelive.pages.dev/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body data-feed="day">
+<header class="site-head"><div class="head-in">
+<a class="brand" href="/"><span class="logo-mark">Q</span>Quake<span>Live</span></a>
+<nav><a href="/">Live Map</a><a href="/biggest/">Biggest</a><a href="/near-me/">Near Me</a><a href="/magnitude/">Magnitude Guide</a><a href="/largest-earthquakes/">Largest Ever</a><a href="/safety/">Safety</a><a href="/faq/">FAQ</a><a href="/about/">About</a></nav>
+</div></header>
+<main>
+<div class="ad-slot leader-slot" data-slot="page-top"></div>
+
+<section class="hero"><p class="kicker">Free · No sign-up · Live USGS data</p>
+<h1>What just shook — <span>and was it near you?</span></h1>
+<p class="lede">Every earthquake USGS has recorded, plotted live on a world map drawn by this site itself — no external map tiles, no clutter. Filter by magnitude and time, tap any event for its depth and official USGS page, and save the places you care about.</p>
+<p class="small"><strong>Honest limitation:</strong> Data: USGS, updated as published; we report recorded events — nobody can predict earthquakes.</p></section>
+
+<div class="map-wrap"><canvas data-map width="1080" height="540" aria-label="World map of recorded earthquakes"></canvas></div>
+<div class="legend"><span><span class="dot" style="background:#F9A825"></span>Under 4.5 / minor</span><span><span class="dot" style="background:#FB8C00"></span>4.5–5.4</span><span><span class="dot" style="background:#DD2C00"></span>5.5–6.4</span><span><span class="dot" style="background:#B71C1C"></span>6.5–7.4</span><span><span class="dot" style="background:#6A1B9A"></span>7.5+</span><span class="small">Map: self-drawn dotted world outline — no external map tiles.</span></div>
+<p class="dict-status" data-status role="status">Loading live data from USGS…</p>
+
+
+<div class="controls">
+<label class="fld">Time window <select data-window><option value="day" selected>Past day — M4.5+</option><option value="week">Past week — M2.5+</option><option value="month">Past month — M4.5+</option></select></label>
+<label class="fld">Minimum magnitude <select data-min-mag><option value="0" selected>Any shown</option><option value="4.5">4.5+</option><option value="5.5">5.5+</option><option value="6.5">6.5+</option><option value="7.5">7.5+</option></select></label>
+<label class="fld">Sort by <select data-sort><option value="time" selected>Newest first</option><option value="magnitude">Largest first</option></select></label>
+</div>
+<p data-count class="result-count"></p>
+<div class="quake-list" data-quake-list></div>
+<div class="detail" data-detail><h2>Earthquake details</h2><p>Select any event in the list — or click near it on the map — to see its magnitude, place, local time, depth, tsunami flag and the official USGS event page.</p></div>
+
+<div class="ad-slot" data-slot="in-content"></div>
+<section><h2>Near me</h2><p>Tap once and see the recorded events closest to you, sorted by real distance (haversine). Your location is never stored.</p>
+<p><button class="btn" type="button" data-near-me>Near me</button></p><div data-near-results></div></section>
+
+<section><h2>Saved places — latest near my places</h2>
+<p>Save a place once and QuakeLive re-checks the live feed for the latest event near it, every time you visit. Places are stored only in this browser (localStorage) — nothing is uploaded.</p>
+<div class="controls">
+<label class="fld">Seismic city <select data-city-select></select></label>
+<label class="fld">Or name a place picked on the map <input type="text" data-place-name maxlength="60" placeholder="e.g. Home"></label>
+</div>
+<p class="small" data-picked>Tip: click the map to pick a point, name it, then save.</p>
+<p><button class="btn" type="button" data-save-place>Save place</button></p>
+<div class="steps" data-saved-places></div>
+</section>
+
+<section><h2>Why this one</h2><div class="steps">
+<div class="step"><strong>Live, not scraped</strong>Your browser fetches the official USGS feeds directly — day (M4.5+), week (M2.5+) and month (M4.5+).</div>
+<div class="step"><strong>A map with no tiles</strong>The dotted world map is drawn from a small built-in land outline. It works fast, anywhere, with no third-party map service.</div>
+<div class="step"><strong>No prediction claims</strong>Recorded events only, stated plainly. Anyone claiming to predict earthquakes is not telling the truth.</div>
+<div class="step"><strong>Places that re-check</strong>Saved places re-check the week feed on every visit, so 'latest near home' is always current.</div>
+</div></section>
+<section><h2>Questions, answered honestly</h2><h3>Where does QuakeLive's data come from?</h3><p>Directly from the U.S. Geological Survey (USGS) public GeoJSON feeds — the past-day, past-week and past-month summaries — fetched by your browser when the page loads and refreshed every five minutes. If a feed is unreachable, the site says so plainly and offers a retry instead of showing stale or invented data.</p><h3>Can QuakeLive predict earthquakes?</h3><p>No — and neither can anyone else. No scientist, agency or website can predict the time, place and magnitude of a future earthquake. QuakeLive reports earthquakes that have already been recorded by USGS instruments, and says so on every page.</p><h3>Why did a magnitude change after I first saw it?</h3><p>USGS routinely revises magnitudes, depths and locations as more seismometer data arrives. The figure here is the latest USGS figure at the moment the feed was fetched.</p><h3>What does the tsunami flag mean?</h3><p>USGS sets a tsunami flag on some events where its systems indicate a possible tsunami. It is a flag to check official local warnings — follow your local authorities and official tsunami warning centres for instructions, not this website.</p><h3>Does 'Near me' track me?</h3><p>No. Your location is requested only when you tap the Near me button, is used in your browser only to sort recorded events by distance, and is never stored or sent anywhere by this site.</p><h3>Is QuakeLive free?</h3><p>Yes — completely free, no account, no sign-up.</p></section>
+<section class="fleet-dir" id="all-our-websites">
+<h2>All our websites</h2>
+<p class="small">Every free tool and guide in the WebMint fleet — one family, no sign-ups.</p>
+<div class="fleet-grid"><div class="fleet-group"><h3>Hub</h3><ul><li><a href="https://webmintpk.pages.dev"><strong>WebMint</strong> — All our sites in one hub</a></li></ul></div><div class="fleet-group"><h3>Travel &amp; Visas</h3><ul><li><a href="https://eta-atlas.pages.dev"><strong>ETA Atlas</strong> — ETA, ESTA &amp; ETIAS checker</a></li><li><a href="https://arrival-atlas.pages.dev"><strong>Arrival Atlas</strong> — Digital arrival forms guide</a></li><li><a href="https://canipackit.pages.dev"><strong>CanIPackIt</strong> — Food &amp; customs packing checker</a></li></ul></div><div class="fleet-group"><h3>Live Data &amp; Everyday</h3><ul><li><a href="https://quakelive.pages.dev"><strong>QuakeLive</strong> — Live earthquake map &amp; explorer</a></li></ul></div></div>
+</section>
+<div class="ad-slot" data-slot="page-bottom"></div>
+</main>
+<section class="sisters"><h2>Related sites</h2><div class="sister-grid"><a class="sister-card" style="--sc:#283593" href="https://eta-atlas.pages.dev"><span class="sister-mark">E</span><span class="sister-body"><strong>ETA Atlas</strong><span>ETA, ESTA & ETIAS checker</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#00695C" href="https://arrival-atlas.pages.dev"><span class="sister-mark">A</span><span class="sister-body"><strong>Arrival Atlas</strong><span>Digital arrival forms guide</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#6A1B9A" href="https://canipackit.pages.dev"><span class="sister-mark">C</span><span class="sister-body"><strong>CanIPackIt</strong><span>Food & customs packing checker</span></span><span class="sister-go">Open →</span></a></div></section>
+
+<footer class="site-foot"><div class="site-foot-in">
+<p><strong>QuakeLive</strong> — what just shook, and near you. Live data from USGS, checked 7 December 2026.</p>
+<p class="foot-note">QuakeLive reports earthquakes already recorded and published by the U.S. Geological Survey (USGS). It does not predict earthquakes — nobody can. Times, magnitudes and locations are USGS figures and may be revised by USGS after first publication.</p>
+<p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/safety/">Safety</a> · <a href="/#all-our-websites">All our websites</a></p>
+</div></footer>
+<script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/quake-core.js" defer></script>
+<script src="/assets/js/world-data.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+</body></html>
