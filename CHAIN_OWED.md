@@ -1,21 +1,20 @@
-# Launch chain owed — QuakeLive (built 7 Dec 2026, repo-complete, NOT live)
+# Launch chain owed — QuakeLive (built 7 Dec 2026; LIVE 8 Dec 2026)
 
-All steps need the owner's signed-in Chrome / fleet accounts, per the
-standard fleet chain. Nothing here blocks the build; the site is complete
-and verified locally (tests 42/42: quake core 30/30, ads 12/12).
+Live URL confirmed: https://quakelive.pages.dev (BASE in build.py already
+matched — no BASE fix needed). Tests 42/42 at launch (quake 30/30, ads 12/12).
 
-Assumed live URL: https://quakelive.pages.dev (BASE in build.py).
+DONE 8 Dec 2026:
+1. **GitHub repo** `imadu020/quakelive` — created; repo pushed (branch
+   `main`, push commit 55382d6, ls-remote verified remote main == local HEAD).
+2. **Cloudflare Pages** project `quakelive` (production branch `main`,
+   framework None, output `/`) — live at https://quakelive.pages.dev
+   (unsuffixed). Homepage, /biggest/ and sitemap.xml verified live (200,
+   real content).
+3. **IndexNow** — DONE 8 Dec 2026: all 9 sitemap URLs + sitemap.xml
+   submitted, API returned HTTP 202 Accepted (key
+   `11fa207241dd0c67403f9a8cfdcd3c89`, key file served live at repo root).
 
-1. **GitHub repo** `imadu020/quakelive` — create in the cloud browser
-   (the fleet PAT cannot create repos), then push this repo (branch `main`).
-2. **Cloudflare Pages** project `quakelive` (legacy import flow,
-   production branch `main`, framework None, build command EMPTY, output `/`)
-   → confirms the live URL https://quakelive.pages.dev. If the name is
-   taken and a suffixed URL is issued instead, update `BASE` in build.py,
-   rebuild, and re-push before continuing.
-3. **IndexNow** — ping all sitemap URLs once live (key
-   `11fa207241dd0c67403f9a8cfdcd3c89`, key file
-   `11fa207241dd0c67403f9a8cfdcd3c89.txt` already at repo root).
+Still owed (need the owner's signed-in Chrome / fleet accounts):
 4. **GSC** — create property for https://quakelive.pages.dev, verify,
    submit sitemap (https://quakelive.pages.dev/sitemap.xml).
 5. **Bing** — add + verify, submit sitemap.
