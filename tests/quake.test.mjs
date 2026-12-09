@@ -57,5 +57,17 @@ check("saved-places round-trip: 2 places with exact values", loaded.length === 2
 check("corrupt storage -> [] not throw", (() => { const s = memStorage(); s.setItem(C.PLACES_KEY, "{bad json"); return C.loadPlaces(s).length === 0; })());
 check("seismic cities list has >=15 entries with valid coords", C.SEISMIC_CITIES.length >= 15 && C.SEISMIC_CITIES.every((c) => Math.abs(c.lat) <= 90 && Math.abs(c.lng) <= 180));
 
+/* Phase-2 additions: surfaced feed fields, guards, helpers */
+const rich = C.normalizeFeature({ id: "x1", geometry: { coordinates: [10, 20, 5] }, properties: { mag: 5.4, place: "Somewhere", time: 1000, alert: "green", felt: 42, cdi: 3.4, mmi: 3.644, sig: 449, magType: "mww", tsunami: 0, url: "https://example.com/e" } });
+check("normalize keeps PAGER alert/felt/cdi/mmi/sig/magType", rich.alert === "green" && rich.felt === 42 && rich.cdi === 3.4 && rich.mmi === 3.644 && rich.sig === 449 && rich.magType === "mww");
+const bare = C.normalizeFeature({ id: "x2", geometry: { coordinates: [0, 0, 0] }, properties: { mag: null, place: "Nullmag", time: 5 } });
+check("normalize: missing impact fields -> null, mag null kept null", bare.alert === null && bare.felt === null && bare.mmi === null && bare.mag === null);
+check("fmtMag guards null/NaN, formats numbers", C.fmtMag(null) === "?" && C.fmtMag(NaN) === "?" && C.fmtMag(6.25) === "6.3" && C.fmtMag(5) === "5.0");
+check("magTextColor: dark ink on light buckets, white on dark", C.magTextColor(4.0) === "#201512" && C.magTextColor(5.0) === "#201512" && C.magTextColor(6.0) === "#ffffff" && C.magTextColor(9.0) === "#ffffff");
+check("alertInfo maps levels, rejects unknown/null", C.alertInfo("green").label.includes("Green") && C.alertInfo("red").color === "#B71C1C" && C.alertInfo(null) === null && C.alertInfo("purple") === null);
+const NOW = 1796800000000;
+check("fmtAgo: just now / mins / hours / days", C.fmtAgo(NOW - 30000, NOW) === "just now" && C.fmtAgo(NOW - 5 * 60000, NOW) === "5 mins ago" && C.fmtAgo(NOW - 3600000, NOW) === "1 hour ago" && C.fmtAgo(NOW - 2 * 86400000, NOW) === "2 days ago");
+check("feedGenerated reads metadata.generated, null-safe", C.feedGenerated({ metadata: { generated: 1796799090000 } }) === 1796799090000 && C.feedGenerated({}) === null && C.feedGenerated(null) === null && C.feedGenerated({ metadata: {} }) === null);
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

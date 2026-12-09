@@ -7,7 +7,8 @@ no external tiles, no CDN map libraries. Reports recorded events only."""
 import json, os, re
 BASE = "https://quakelive.pages.dev"
 ROOT = os.path.dirname(os.path.abspath(__file__))
-CHECKED = "7 December 2026"
+CHECKED = "9 December 2026"
+BUILD_DATE = "2026-12-09"
 NAV = [("Live Map", "/"), ("Biggest", "/biggest/"), ("Near Me", "/near-me/"),
        ("Magnitude Guide", "/magnitude/"), ("Largest Ever", "/largest-earthquakes/"),
        ("Safety", "/safety/"), ("FAQ", "/faq/"), ("About", "/about/")]
@@ -111,7 +112,7 @@ def page(title, desc, path, body, ld_extra="", feed=None):
 def faq_ld(faqs):
     data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
     return '<script type="application/ld+json">' + json.dumps(data) + '</script>'
-def faq_html(faqs): return "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in faqs)
+def faq_html(faqs, level=3): return "".join(f"<h{level}>{q}</h{level}><p>{a}</p>" for q, a in faqs)
 def app_ld(name, path):
     data = {"@context": "https://schema.org", "@type": "WebApplication", "name": name, "url": BASE + path, "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (browser)", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
     return '<script type="application/ld+json">' + json.dumps(data) + '</script>'
@@ -120,15 +121,18 @@ MAP_BLOCK = """
 <div class="map-wrap"><canvas data-map width="1080" height="540" aria-label="World map of recorded earthquakes"></canvas></div>
 <div class="legend"><span><span class="dot" style="background:#F9A825"></span>Under 4.5 / minor</span><span><span class="dot" style="background:#FB8C00"></span>4.5–5.4</span><span><span class="dot" style="background:#DD2C00"></span>5.5–6.4</span><span><span class="dot" style="background:#B71C1C"></span>6.5–7.4</span><span><span class="dot" style="background:#6A1B9A"></span>7.5+</span><span class="small">Map: self-drawn dotted world outline — no external map tiles.</span></div>
 <p class="dict-status" data-status role="status">Loading live data from USGS…</p>
+<noscript><p class="no-results">QuakeLive needs JavaScript to fetch live data from USGS — with JavaScript off, no events can be shown.</p></noscript>
 """
 CONTROLS = """
 <div class="controls">
-<label class="fld">Time window <select data-window><option value="day" selected>Past day — M4.5+</option><option value="week">Past week — M2.5+</option><option value="month">Past month — M4.5+</option></select></label>
+<label class="fld">Time window <select data-window><option value="day" selected>Past day (M4.5+ feed)</option><option value="week">Past week (M2.5+ feed)</option><option value="month">Past month (M4.5+ feed)</option></select></label>
 <label class="fld">Minimum magnitude <select data-min-mag><option value="0" selected>Any shown</option><option value="4.5">4.5+</option><option value="5.5">5.5+</option><option value="6.5">6.5+</option><option value="7.5">7.5+</option></select></label>
 <label class="fld">Sort by <select data-sort><option value="time" selected>Newest first</option><option value="magnitude">Largest first</option></select></label>
 </div>
+<p class="small">Feed names are USGS's own; the week feed occasionally includes events marginally below M2.5. The minimum-magnitude filter above always applies exactly.</p>
 <p data-count class="result-count"></p>
 <div class="quake-list" data-quake-list></div>
+<p><button class="btn ghost" type="button" data-show-more hidden>Show more events</button></p>
 <div class="detail" data-detail><h2>Earthquake details</h2><p>Select any event in the list — or click near it on the map — to see its magnitude, place, local time, depth, tsunami flag and the official USGS event page.</p></div>
 """
 SAVED_BLOCK = """
@@ -153,24 +157,25 @@ FAQS = [
 ]
 
 PAGES = {}
-PAGES["index.html"] = page("QuakeLive — Live Earthquake Map: What Just Shook, and Near You",
- "Live earthquake map from USGS data: the latest recorded quakes worldwide, plotted on a self-drawn world map, with filters, a biggest-quakes board, near-me distances and saved places. Free, no sign-up. We report recorded events — nobody can predict earthquakes.",
+PAGES["index.html"] = page("QuakeLive — Live Earthquake Map: What Just Shook, Near You",
+ "Live earthquake map from USGS data — latest recorded quakes worldwide, biggest board, near-me distances, saved places. Free, no sign-up, no prediction claims.",
  "/", f"""
 <section class="hero"><p class="kicker">Free · No sign-up · Live USGS data</p>
 <h1>What just shook — <span>and was it near you?</span></h1>
 <p class="lede">Every earthquake USGS has recorded, plotted live on a world map drawn by this site itself — no external map tiles, no clutter. Filter by magnitude and time, tap any event for its depth and official USGS page, and save the places you care about.</p>
 <p class="small"><strong>Honest limitation:</strong> Data: USGS, updated as published; we report recorded events — nobody can predict earthquakes.</p></section>
 {MAP_BLOCK}
+<div class="pulse" data-pulse aria-live="polite"></div>
+<section><h2>Near me</h2><p>Tap once and see the recorded events closest to you, sorted by real distance (haversine). Your location is never stored.</p>
+<p><button class="btn" type="button" data-near-me>Near me</button></p><div data-near-results aria-live="polite"></div></section>
 {CONTROLS}
 <div class="ad-slot" data-slot="in-content"></div>
-<section><h2>Near me</h2><p>Tap once and see the recorded events closest to you, sorted by real distance (haversine). Your location is never stored.</p>
-<p><button class="btn" type="button" data-near-me>Near me</button></p><div data-near-results></div></section>
 {SAVED_BLOCK}
 <section><h2>Why this one</h2><div class="steps">
 <div class="step"><strong>Live, not scraped</strong>Your browser fetches the official USGS feeds directly — day (M4.5+), week (M2.5+) and month (M4.5+).</div>
 <div class="step"><strong>A map with no tiles</strong>The dotted world map is drawn from a small built-in land outline. It works fast, anywhere, with no third-party map service.</div>
 <div class="step"><strong>No prediction claims</strong>Recorded events only, stated plainly. Anyone claiming to predict earthquakes is not telling the truth.</div>
-<div class="step"><strong>Places that re-check</strong>Saved places re-check the week feed on every visit, so 'latest near home' is always current.</div>
+<div class="step"><strong>Places that re-check</strong>Saved places re-check the live feed on every visit, so 'latest near home' is always current.</div>
 </div></section>
 <section><h2>Questions, answered honestly</h2>{faq_html(FAQS)}</section>
 """, faq_ld(FAQS) + app_ld("QuakeLive", "/"), feed="day")
@@ -181,23 +186,27 @@ PAGES["biggest/index.html"] = page("Biggest Earthquakes This Month — QuakeLive
 <section class="hero"><p class="kicker">Biggest board · USGS month feed</p><h1>Biggest earthquakes <span>this month</span></h1>
 <p class="lede">The top recorded events from the USGS past-month feed (M4.5+), ranked largest first. This board updates live from the feed — it is not a hand-picked list.</p></section>
 <p class="dict-status" data-status role="status">Loading live data from USGS…</p>
-<section><table class="data"><thead><tr><th>#</th><th>Magnitude</th><th>Place</th><th>Time (your local time)</th><th>Depth</th></tr></thead><tbody data-biggest></tbody></table></section>
+<noscript><p class="no-results">QuakeLive needs JavaScript to fetch live data from USGS — with JavaScript off, no events can be shown.</p></noscript>
+<section><div class="tbl-wrap"><table class="data"><thead><tr><th>#</th><th>Magnitude</th><th>Place</th><th>Time (your local time)</th><th>Depth</th></tr></thead><tbody data-biggest></tbody></table></div></section>
 <div class="ad-slot" data-slot="page-mid"></div>
+<section><h2>Significant events this month</h2><p>Events USGS itself flags as significant (its significant-month feed), ranked by magnitude, with the USGS impact estimate (PAGER) and felt-report counts where published.</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>Magnitude</th><th>Place</th><th>When</th><th>USGS impact (PAGER)</th><th>Felt</th></tr></thead><tbody data-significant><tr><td colspan="5">Loading significant events…</td></tr></tbody></table></div></section>
 <section><h2>Want the all-time list?</h2><p>The largest earthquakes ever recorded — Valdivia 1960, Alaska 1964, Sumatra 2004 and the rest — are on the <a href="/largest-earthquakes/">largest recorded earthquakes</a> page, with the <a href="/magnitude/">magnitude guide</a> explaining what those numbers mean.</p></section>
 """, feed="month")
 
 PAGES["near-me/index.html"] = page("Earthquake Near Me — QuakeLive",
- "Find the recorded earthquakes nearest to you: one tap, real distances from the USGS week feed, no location stored, plus saved places that re-check automatically.",
+ "Find recorded earthquakes nearest you: one tap, real distances from the USGS week feed, no location stored, plus saved places that re-check on every visit.",
  "/near-me/", f"""
 <section class="hero"><p class="kicker">Near me · No location stored</p><h1>Earthquakes <span>near you</span></h1>
 <p class="lede">Tap the button, share your location with your browser once, and see the week's recorded events sorted by distance from you. Nothing is stored and nothing is sent anywhere — the sorting happens on your device.</p></section>
 {MAP_BLOCK}
-<p><button class="btn" type="button" data-near-me>Near me</button></p><div data-near-results></div>
+<p><button class="btn" type="button" data-near-me>Near me</button></p><div data-near-results aria-live="polite"></div>
+<div class="detail" data-detail><h2>Earthquake details</h2><p>Select any event in the near-you list — or click near it on the map — to see its magnitude, place, local time, depth, tsunami flag and the official USGS event page.</p></div>
 <div class="ad-slot" data-slot="page-mid"></div>
 {SAVED_BLOCK}
 """, feed="week")
 
-PAGES["magnitude/index.html"] = page("Earthquake Magnitude Explained — What M5, M6, M7 Really Mean | QuakeLive",
+PAGES["magnitude/index.html"] = page("Magnitude Explained: What M5, M6, M7 Really Mean | QuakeLive",
  "Magnitude explained plainly: what the numbers measure, how much more energy each step releases, and what M4.5, M5.5, M6.5, M7.5 and M9 events typically mean.",
  "/magnitude/", """
 <section class="hero"><p class="kicker">Magnitude guide</p><h1>What the numbers <span>actually mean</span></h1>
@@ -220,7 +229,7 @@ LARGEST = [("1960 — Valdivia, Chile", "9.5", "The largest earthquake ever reco
  ("1952 — Kamchatka, Russia", "9.0", "The 4 November 1952 Kamchatka earthquake — the first recorded M9-class event of the instrumental era.")]
 rows = "".join(f"<tr><th>{n}</th><td><span class='mag-badge' style='background:#6A1B9A'>M {m}</span></td><td>{d}</td></tr>" for n, m, d in LARGEST)
 PAGES["largest-earthquakes/index.html"] = page("Largest Recorded Earthquakes in History — QuakeLive",
- "The largest earthquakes ever recorded, from USGS records: Valdivia 1960 (M9.5), Alaska 1964 (M9.2), Sumatra 2004 (M9.1), Tōhoku 2011 (M9.1) and Kamchatka 1952 (M9.0).",
+ "The largest earthquakes ever recorded, from USGS records: Valdivia 1960 (M9.5), Alaska 1964 (M9.2), Sumatra 2004 and Tōhoku 2011 (M9.1), Kamchatka 1952 (M9.0).",
  "/largest-earthquakes/", f"""
 <section class="hero"><p class="kicker">The record books · USGS records</p><h1>Largest recorded <span>earthquakes</span></h1>
 <p class="lede">Only five earthquakes of magnitude 9 or above have been recorded since modern instruments began. All five are here, as recorded by USGS.</p></section>
@@ -248,19 +257,19 @@ PAGES["safety/index.html"] = page("Earthquake Safety Basics — Drop, Cover, Hol
 """)
 
 PAGES["faq/index.html"] = page("QuakeLive FAQ — Data, Prediction Claims, Privacy",
- "Answers about QuakeLive: where the data comes from, why nobody can predict earthquakes, how Near me and saved places handle your location, and what the tsunami flag means.",
+ "Answers about QuakeLive: where the data comes from, why nobody can predict earthquakes, how Near me handles your location, and the tsunami flag.",
  "/faq/", f"""
 <section class="hero"><p class="kicker">FAQ</p><h1>Questions, <span>answered honestly</span></h1></section>
-<section>{faq_html(FAQS)}</section>
+<section>{faq_html(FAQS, 2)}</section>
 """, faq_ld(FAQS))
 
 PAGES["about/index.html"] = page("About QuakeLive — A Live USGS Earthquake Explorer",
- "QuakeLive is a free live earthquake map built on public USGS GeoJSON feeds, with a self-drawn world map, filters, a biggest board, near-me distances and saved places.",
+ "QuakeLive is a free live earthquake map built on public USGS GeoJSON feeds: self-drawn world map, filters, biggest board, near-me distances and saved places.",
  "/about/", f"""
 <section class="hero"><h1>About <span>QuakeLive</span></h1></section>
 <section><p>QuakeLive exists because the official earthquake page is built for scientists and the commercial trackers are built for ads. This one does a single job — <em>what just shook, and was it near me?</em> — over the same official data, presented plainly.</p>
 <h2>How it works</h2><ul class="notes">
-<li><strong>Data:</strong> USGS GeoJSON summary feeds — <code>4.5_day</code>, <code>2.5_week</code>, <code>4.5_month</code> (plus the significant-month feed in the data config) — fetched by your browser at runtime, auto-refreshed every five minutes. No key, no server copy.</li>
+<li><strong>Data:</strong> USGS GeoJSON summary feeds — <code>4.5_day</code>, <code>2.5_week</code>, <code>4.5_month</code>, plus <code>significant_month</code> on the Biggest page — fetched by your browser at runtime, auto-refreshed every five minutes. The status line on each live page shows when USGS published the feed and how old it is. No key, no server copy.</li>
 <li><strong>Map:</strong> drawn by the site itself — a dotted world from a small built-in coarse land outline on a canvas. No external map tiles and no third-party map library.</li>
 <li><strong>Distances:</strong> haversine great-circle distances, computed on your device.</li>
 <li><strong>Saved places:</strong> stored only in your browser's local storage.</li></ul>
@@ -268,7 +277,7 @@ PAGES["about/index.html"] = page("About QuakeLive — A Live USGS Earthquake Exp
 """)
 
 PAGES["privacy/index.html"] = page("Privacy — QuakeLive",
- "QuakeLive stores nothing on a server. Location is used only in your browser when you ask, saved places live in local storage, and live data comes straight from USGS.",
+ "QuakeLive stores nothing on a server: location is used only in your browser when you ask, saved places live in local storage, data comes straight from USGS.",
  "/privacy/", """
 <section class="hero"><h1>Privacy</h1></section>
 <section><p>QuakeLive has no account and no server database. Live earthquake data is fetched by your browser directly from USGS. The Near me feature uses your location only in your browser, only when you tap the button, to sort recorded events by distance — it is never stored or sent anywhere by this site. Saved places are stored in your browser's local storage on your own device and are deleted if you clear this site's data. This site shows ads served by Adsterra; ad partners may use cookies to show and measure ads.</p></section>
@@ -283,7 +292,7 @@ def build():
         with open(path, "w", encoding="utf-8") as f: f.write(html)
     urls = [BASE + ("/" if rel == "index.html" else "/" + rel.replace("index.html", "")) for rel in PAGES if rel != "404.html"]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sm += [f"<url><loc>{u}</loc></url>" for u in sorted(urls)]; sm.append("</urlset>")
+    sm += [f"<url><loc>{u}</loc><lastmod>{BUILD_DATE}</lastmod></url>" for u in sorted(urls)]; sm.append("</urlset>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f: f.write("\n".join(sm) + "\n")
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f: f.write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     print(f"QuakeLive built: {len(PAGES)} pages (incl. 404)")

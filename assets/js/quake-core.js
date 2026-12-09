@@ -18,6 +18,33 @@
   }
   var BUCKET_COLORS = { unknown: "#757575", minor: "#F9A825", moderate: "#FB8C00", strong: "#DD2C00", major: "#B71C1C", great: "#6A1B9A" };
   function magColor(mag) { return BUCKET_COLORS[magBucket(mag)]; }
+  /* Badge text colour: white fails contrast on the two light buckets
+     (#F9A825 = 1.97:1, #FB8C00 = 2.37:1), so light buckets take dark ink. */
+  function magTextColor(mag) {
+    var b = magBucket(mag);
+    return (b === "minor" || b === "moderate") ? "#201512" : "#ffffff";
+  }
+  function fmtMag(mag) { return mag == null || isNaN(mag) ? "?" : Number(mag).toFixed(1); }
+  /* USGS PAGER alert level -> plain label + colour. This is USGS's own
+     post-event impact estimate for THAT recorded event — never a forecast. */
+  var ALERT_INFO = {
+    green: { label: "Green — USGS estimates little or no damage from this recorded event", color: "#2E7D32" },
+    yellow: { label: "Yellow — USGS estimates some damage possible from this recorded event", color: "#F9A825" },
+    orange: { label: "Orange — USGS estimates significant damage likely from this recorded event", color: "#EF6C00" },
+    red: { label: "Red — USGS estimates severe damage from this recorded event", color: "#B71C1C" }
+  };
+  function alertInfo(level) { return (typeof level === "string" && ALERT_INFO[level]) ? ALERT_INFO[level] : null; }
+  function fmtAgo(ts, now) {
+    var s = Math.max(0, Math.floor(((now || Date.now()) - ts) / 1000));
+    if (s < 60) return "just now";
+    var m = Math.floor(s / 60); if (m < 60) return m + (m === 1 ? " min ago" : " mins ago");
+    var h = Math.floor(m / 60); if (h < 24) return h + (h === 1 ? " hour ago" : " hours ago");
+    var d = Math.floor(h / 24); return d + (d === 1 ? " day ago" : " days ago");
+  }
+  function feedGenerated(geojson) {
+    var g = geojson && geojson.metadata && Number(geojson.metadata.generated);
+    return (typeof g === "number" && isFinite(g) && g > 0) ? g : null;
+  }
   function normalizeFeature(f) {
     if (!f || !f.geometry || !Array.isArray(f.geometry.coordinates)) return null;
     var p = f.properties || {}, c = f.geometry.coordinates;
@@ -28,6 +55,12 @@
       updated: Number(p.updated || 0), lng: c[0], lat: c[1],
       depthKm: (typeof c[2] === "number" ? c[2] : null),
       tsunami: p.tsunami === 1 || p.tsunami === true,
+      alert: (typeof p.alert === "string" ? p.alert : null),
+      felt: (typeof p.felt === "number" ? p.felt : null),
+      cdi: (typeof p.cdi === "number" ? p.cdi : null),
+      mmi: (typeof p.mmi === "number" ? p.mmi : null),
+      sig: (typeof p.sig === "number" ? p.sig : null),
+      magType: String(p.magType || ""),
       url: String(p.url || ""), title: String(p.title || ""), status: String(p.status || "")
     };
   }
@@ -81,7 +114,7 @@
     { name: "Taipei, Taiwan", lat: 25.03, lng: 121.57 }, { name: "Port-au-Prince, Haiti", lat: 18.54, lng: -72.34 },
     { name: "Kabul, Afghanistan", lat: 34.53, lng: 69.17 }, { name: "Delhi, India", lat: 28.61, lng: 77.21 }
   ];
-  var api = { FEEDS: FEEDS, magBucket: magBucket, magColor: magColor, BUCKET_COLORS: BUCKET_COLORS, normalizeFeature: normalizeFeature, normalizeFeed: normalizeFeed, haversineKm: haversineKm, filterQuakes: filterQuakes, sortQuakes: sortQuakes, nearest: nearest, loadPlaces: loadPlaces, savePlaces: savePlaces, addPlace: addPlace, PLACES_KEY: PLACES_KEY, SEISMIC_CITIES: SEISMIC_CITIES };
+  var api = { FEEDS: FEEDS, magBucket: magBucket, magColor: magColor, magTextColor: magTextColor, fmtMag: fmtMag, alertInfo: alertInfo, fmtAgo: fmtAgo, feedGenerated: feedGenerated, BUCKET_COLORS: BUCKET_COLORS, normalizeFeature: normalizeFeature, normalizeFeed: normalizeFeed, haversineKm: haversineKm, filterQuakes: filterQuakes, sortQuakes: sortQuakes, nearest: nearest, loadPlaces: loadPlaces, savePlaces: savePlaces, addPlace: addPlace, PLACES_KEY: PLACES_KEY, SEISMIC_CITIES: SEISMIC_CITIES };
   global.QuakeCore = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

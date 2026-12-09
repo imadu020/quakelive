@@ -1,9 +1,26 @@
 :root{
   --accent:#DD2C00; --accent-dark:#8E1500; --ink:#201512; --muted:#75605a;
   --line:#f0d5cf; --soft:#fdf0ec; --good:#0b6e2f; --warn:#9a5b00; --bad:#b3261e;
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:96px}
+html{scroll-padding-top:112px}
+:focus-visible{outline:3px solid var(--accent-dark);outline-offset:2px;border-radius:6px}
+.btn,.quake-row,.card,.sister-card,.tab,.chip-save{transition:transform .18s var(--ease),background-color .18s var(--ease),border-color .18s var(--ease),opacity .18s var(--ease)}
+.btn:hover,.card:hover,.sister-card:hover{transform:translateY(-1px)}
+.quake-row:hover{transform:translateX(2px)}
+.quake-row.selected{border-color:var(--accent);background:var(--soft);box-shadow:inset 4px 0 0 var(--accent)}
+@keyframes ql-pulse{0%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.55}100%{transform:scale(1);opacity:1}}
+.live-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-right:7px;animation:ql-pulse 2s var(--ease) infinite;vertical-align:baseline}
+.pulse{display:flex;gap:10px 26px;flex-wrap:wrap;align-items:center;border:2px solid var(--accent);border-radius:14px;padding:13px 16px;margin:14px 0;background:var(--soft)}
+.pulse:empty{display:none}
+.pulse-item{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.near-verdict{border-left:5px solid var(--accent);background:var(--soft);border-radius:0 10px 10px 0;padding:10px 14px}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl-wrap table.data{margin:6px 0}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
 body{margin:0;background:#fff;color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;
   font-size:17px;line-height:1.6}
@@ -20,7 +37,7 @@ p{margin:.6em 0}
 .brand span{color:var(--accent)}
 .logo-mark{width:38px;height:38px;flex:0 0 auto;display:block}
 .site-head nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
-.site-head nav a{color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;font-size:.98rem}
+.site-head nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:.98rem;min-height:44px;display:inline-flex;align-items:center}
 .site-head nav a:hover{background:var(--soft)}
 main{max-width:1060px;margin:0 auto;padding:0 20px}
 .hero{padding:38px 0 8px}
@@ -94,6 +111,11 @@ button.chip.copied .chip-score{background:#fff;color:var(--accent)}
 /* ---- ads, sisters, directory, footer (fleet pattern) ---- */
 .ad-slot{margin:18px auto;text-align:center}
 .ad-slot:empty{display:none}
+/* CLS reserves while a slot is in the DOM (fleet pattern): a filled ad
+   cannot shift the page; empty slots still remove themselves via ads.js. */
+.ad-slot[data-slot="page-top"]{min-height:118px}
+.ad-slot[data-slot="page-bottom"]{min-height:278px}
+.ad-slot[data-slot="in-content"],.ad-slot[data-slot="page-mid"]{min-height:278px}
 .ad-label{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .sisters{max-width:1060px;margin:34px auto 0;padding:0 20px}
 .sister-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
@@ -163,6 +185,16 @@ button.chip.copied .chip-score{background:#fff;color:var(--accent)}
   .fld-big input{font-size:1.25rem}
   .wordle-boxes input{width:46px;height:52px;font-size:1.35rem}
   .tool{padding:16px}
+  /* Compact sticky header: brand row + ONE scrollable nav row (~128px total)
+     instead of brand + three wrapped nav rows (~209px). */
+  html{scroll-padding-top:132px}
+  .head-in{gap:8px;padding:8px 14px}
+  .brand{font-size:1.08rem}
+  .logo-mark{width:30px;height:30px}
+  .site-head nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-left:0;width:100%;padding-bottom:2px}
+  .site-head nav a{white-space:nowrap;padding:10px 10px}
+  main{padding:0 14px}
+  .quake-row{min-height:48px}
 }
 /* QuakeLive */
 .map-wrap{border:2px solid var(--accent);border-radius:16px;overflow:hidden;margin:18px 0;background:#fff}

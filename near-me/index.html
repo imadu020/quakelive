@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Earthquake Near Me — QuakeLive</title>
-<meta name="description" content="Find the recorded earthquakes nearest to you: one tap, real distances from the USGS week feed, no location stored, plus saved places that re-check automatically.">
+<meta name="description" content="Find recorded earthquakes nearest you: one tap, real distances from the USGS week feed, no location stored, plus saved places that re-check on every visit.">
 <link rel="canonical" href="https://quakelive.pages.dev/near-me/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="QuakeLive">
 <meta property="og:title" content="Earthquake Near Me — QuakeLive">
-<meta property="og:description" content="Find the recorded earthquakes nearest to you: one tap, real distances from the USGS week feed, no location stored, plus saved places that re-check automatically.">
+<meta property="og:description" content="Find recorded earthquakes nearest you: one tap, real distances from the USGS week feed, no location stored, plus saved places that re-check on every visit.">
 <meta property="og:url" content="https://quakelive.pages.dev/near-me/">
 <meta property="og:image" content="https://quakelive.pages.dev/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Earthquake Near Me — QuakeLive">
-<meta name="twitter:description" content="Find the recorded earthquakes nearest to you: one tap, real distances from the USGS week feed, no location stored, plus saved places that re-check automatically.">
+<meta name="twitter:description" content="Find recorded earthquakes nearest you: one tap, real distances from the USGS week feed, no location stored, plus saved places that re-check on every visit.">
 <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
@@ -39,8 +39,10 @@
 <div class="map-wrap"><canvas data-map width="1080" height="540" aria-label="World map of recorded earthquakes"></canvas></div>
 <div class="legend"><span><span class="dot" style="background:#F9A825"></span>Under 4.5 / minor</span><span><span class="dot" style="background:#FB8C00"></span>4.5–5.4</span><span><span class="dot" style="background:#DD2C00"></span>5.5–6.4</span><span><span class="dot" style="background:#B71C1C"></span>6.5–7.4</span><span><span class="dot" style="background:#6A1B9A"></span>7.5+</span><span class="small">Map: self-drawn dotted world outline — no external map tiles.</span></div>
 <p class="dict-status" data-status role="status">Loading live data from USGS…</p>
+<noscript><p class="no-results">QuakeLive needs JavaScript to fetch live data from USGS — with JavaScript off, no events can be shown.</p></noscript>
 
-<p><button class="btn" type="button" data-near-me>Near me</button></p><div data-near-results></div>
+<p><button class="btn" type="button" data-near-me>Near me</button></p><div data-near-results aria-live="polite"></div>
+<div class="detail" data-detail><h2>Earthquake details</h2><p>Select any event in the near-you list — or click near it on the map — to see its magnitude, place, local time, depth, tsunami flag and the official USGS event page.</p></div>
 <div class="ad-slot" data-slot="page-mid"></div>
 
 <section><h2>Saved places — latest near my places</h2>
@@ -59,7 +61,7 @@
 <section class="sisters"><h2>Related sites</h2><div class="sister-grid"><a class="sister-card" style="--sc:#283593" href="https://eta-atlas.pages.dev"><span class="sister-mark">E</span><span class="sister-body"><strong>ETA Atlas</strong><span>ETA, ESTA & ETIAS checker</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#00695C" href="https://arrival-atlas.pages.dev"><span class="sister-mark">A</span><span class="sister-body"><strong>Arrival Atlas</strong><span>Digital arrival forms guide</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#6A1B9A" href="https://canipackit.pages.dev"><span class="sister-mark">C</span><span class="sister-body"><strong>CanIPackIt</strong><span>Food & customs packing checker</span></span><span class="sister-go">Open →</span></a></div></section>
 
 <footer class="site-foot"><div class="site-foot-in">
-<p><strong>QuakeLive</strong> — what just shook, and near you. Live data from USGS, checked 7 December 2026.</p>
+<p><strong>QuakeLive</strong> — what just shook, and near you. Live data from USGS, checked 9 December 2026.</p>
 <p class="foot-note">QuakeLive reports earthquakes already recorded and published by the U.S. Geological Survey (USGS). It does not predict earthquakes — nobody can. Times, magnitudes and locations are USGS figures and may be revised by USGS after first publication.</p>
 <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/safety/">Safety</a> · <a href="/#all-our-websites">All our websites</a></p>
 </div></footer>
