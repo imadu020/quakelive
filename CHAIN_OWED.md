@@ -20,7 +20,9 @@ Still owed (need the owner's signed-in Chrome / fleet accounts):
 5. **Bing** — add + verify, submit sitemap.
 6. **GA4** — create a property in account "Imad's Websites", then add the
    gtag block to `head()` in build.py, rebuild, push.
-7. **Adsterra** — register the site under its real live domain (step 2's
+7. **Adsterra** — ✅ DONE 10 Dec 2026 (website 6268093; keys wired per
+   ADS_WIRE_10DEC.md). Original step text kept below for the record:
+   register the site under its real live domain (step 2's
    confirmed URL; adult OFF; NO popunder/social bar) and collect:
    - 728×90 banner invoke key → `page-top` slot
    - 300×250 banner invoke key → `page-bottom` slot and the in-content

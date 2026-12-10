@@ -13,10 +13,14 @@ function loadAds(storage) {
 }
 const { sandbox, opened } = loadAds(memStorage());
 check("ADS_CONFIG exists", !!sandbox.ADS_CONFIG);
-check("slots empty (no invented keys)", Object.keys(sandbox.ADS_CONFIG.slots).length === 0);
-check("smartlink empty", sandbox.ADS_CONFIG.smartlink === "");
-check("placeholders for page-top/in-content/page-mid exist", adsSrc.includes('"page-top"') && adsSrc.includes('"in-content"') && adsSrc.includes('"page-mid"'));
-check("no real invoke URL in source", !/https:\/\/[a-z0-9.-]+\/\d+\/[0-9a-f]{16,}\/invoke\.js/.test(adsSrc));
+/* Wired 10 Dec 2026 with the site's own registered keys (Adsterra 6268093) */
+check("slots are exactly the four wired slots", JSON.stringify(Object.keys(sandbox.ADS_CONFIG.slots).sort()) === JSON.stringify(["in-content", "page-bottom", "page-mid", "page-top"]));
+check("page-top invokes the registered 728x90 key", sandbox.ADS_CONFIG.slots["page-top"].includes("https://bauval.org/22/7dddc27025ec44de9e78055d053c3cbb/invoke.js"));
+check("page-bottom invokes the registered 300x250 + Native keys", sandbox.ADS_CONFIG.slots["page-bottom"].includes("https://bauval.org/22/e6d7cb8b889e3eed158e554aa8462a89/invoke.js") && sandbox.ADS_CONFIG.slots["page-bottom"].includes("https://bauval.org/21/2a11a676d3715b4651b6888002e029a2/invoke.js") && sandbox.ADS_CONFIG.slots["page-bottom"].includes("container-2a11a676d3715b4651b6888002e029a2"));
+check("in-content + page-mid share the registered 300x250 key", sandbox.ADS_CONFIG.slots["in-content"].includes("https://bauval.org/22/e6d7cb8b889e3eed158e554aa8462a89/invoke.js") && sandbox.ADS_CONFIG.slots["page-mid"].includes("https://bauval.org/22/e6d7cb8b889e3eed158e554aa8462a89/invoke.js"));
+check("smartlink is the site's registered Smartlink", sandbox.ADS_CONFIG.smartlink === "https://araplhn.org/4/4486e6c2217f417fdb6febfe13bf228f");
+check("no popunder or social-bar invoke anywhere", !/\/1\/[0-9a-f]{16,}\/invoke\.js/.test(adsSrc) && !/\/14\/[0-9a-f]{16,}/.test(adsSrc));
+sandbox.ADS_CONFIG.smartlink = "";
 check("noteGenuineDownload inert when empty", sandbox.noteGenuineDownload() === false && opened.length === 0);
 sandbox.ADS_CONFIG.smartlink = "https://example.invalid/smartlink";
 check("noteGenuineDownload opens once per session", sandbox.noteGenuineDownload() === true && opened.length === 1 && sandbox.noteGenuineDownload() === false && opened.length === 1);

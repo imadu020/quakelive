@@ -89,7 +89,7 @@ def foot():
 <footer class="site-foot"><div class="site-foot-in">
 <p><strong>QuakeLive</strong> — what just shook, and near you. Live data from USGS, checked {CHECKED}.</p>
 <p class="foot-note">{DISCLAIMER}</p>
-<p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/safety/">Safety</a> · <a href="/#all-our-websites">All our websites</a></p>
+<p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/safety/">Safety</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/4486e6c2217f417fdb6febfe13bf228f" target="_blank" rel="sponsored noopener">Sponsored</a></p>
 </div></footer>
 <script src="/assets/js/ads.js" defer></script>
 <script src="/assets/js/quake-core.js" defer></script>
