@@ -69,5 +69,19 @@ const NOW = 1796800000000;
 check("fmtAgo: just now / mins / hours / days", C.fmtAgo(NOW - 30000, NOW) === "just now" && C.fmtAgo(NOW - 5 * 60000, NOW) === "5 mins ago" && C.fmtAgo(NOW - 3600000, NOW) === "1 hour ago" && C.fmtAgo(NOW - 2 * 86400000, NOW) === "2 days ago");
 check("feedGenerated reads metadata.generated, null-safe", C.feedGenerated({ metadata: { generated: 1796799090000 } }) === 1796799090000 && C.feedGenerated({}) === null && C.feedGenerated(null) === null && C.feedGenerated({ metadata: {} }) === null);
 
+
+/* 11 Dec SEO/enhancement: today stats, place search, energy maths, CSV */
+check("day25 feed is USGS 2.5_day", C.FEEDS.day25.endsWith("/summary/2.5_day.geojson"));
+const sample=[{mag:5.2,place:"8 km NNW of Minto, Alaska",time:3000,tsunami:false},{mag:4.8,place:"53 km E of Onagawa, Japan",time:5000,tsunami:true},{mag:2.5,place:"50 km W of Happy Valley, Alaska",time:4000,tsunami:false}];
+const st=C.feedStats(sample);
+check("feedStats count/strongest/newest/m5/tsunami", st.count===3 && st.strongest.mag===5.2 && st.newest.time===5000 && st.m5plus===1 && st.m6plus===0 && st.tsunamiFlagged===1);
+check("feedStats empty is honest zeros/nulls", C.feedStats([]).count===0 && C.feedStats([]).strongest===null);
+check("searchQuakes case-insensitive substring", C.searchQuakes(sample,"alaska").length===2 && C.searchQuakes(sample,"JAPAN").length===1 && C.searchQuakes(sample,"zzz").length===0 && C.searchQuakes(sample,"").length===3);
+check("energyRatio M7 vs M6 ~31.6, M7 vs M5 ~1000", Math.abs(C.energyRatio(7,6)-31.6228)<0.01 && Math.abs(C.energyRatio(7,5)-1000)<0.01 && C.energyRatio(6,6)===1);
+check("amplitudeRatio M7 vs M5 = 100", C.amplitudeRatio(7,5)===100);
+check("fmtRatio million/thousands", C.fmtRatio(C.energyRatio(9,5))==="1 million" && C.fmtRatio(1000)==="1,000" && C.fmtRatio(31.62)==="32");
+const csv=C.toCsv([{mag:5.2,place:'A, "quoted" place',time:0,depthKm:5,lat:1,lng:2,tsunami:false,url:"https://example.com"}]);
+check("toCsv header + quoting + iso time", csv.startsWith("magnitude,place,time_utc_iso") && csv.includes('"A, ""quoted"" place"') && csv.includes("1970-01-01T00:00:00.000Z"));
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

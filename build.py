@@ -7,11 +7,11 @@ no external tiles, no CDN map libraries. Reports recorded events only."""
 import json, os, re
 BASE = "https://quakelive.pages.dev"
 ROOT = os.path.dirname(os.path.abspath(__file__))
-CHECKED = "9 December 2026"
-BUILD_DATE = "2026-12-09"
-NAV = [("Live Map", "/"), ("Biggest", "/biggest/"), ("Near Me", "/near-me/"),
-       ("Magnitude Guide", "/magnitude/"), ("Largest Ever", "/largest-earthquakes/"),
-       ("Safety", "/safety/"), ("FAQ", "/faq/"), ("About", "/about/")]
+CHECKED = "11 December 2026"
+BUILD_DATE = "2026-12-11"
+NAV = [("Live Map", "/"), ("Today", "/today/"), ("Biggest", "/biggest/"), ("Near Me", "/near-me/"),
+       ("Magnitude Guide", "/magnitude/"), ("Energy Calculator", "/energy-calculator/"),
+       ("Largest Ever", "/largest-earthquakes/"), ("Safety", "/safety/"), ("FAQ", "/faq/"), ("About", "/about/")]
 DISCLAIMER = ("QuakeLive reports earthquakes already recorded and published by the U.S. Geological "
               "Survey (USGS). It does not predict earthquakes — nobody can. Times, magnitudes and "
               "locations are USGS figures and may be revised by USGS after first publication.")
@@ -36,6 +36,9 @@ def head(title, desc, path, ld_extra="", noindex=False, feed=None):
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}/assets/og.png">
+<meta property="og:image:alt" content="QuakeLive — live earthquake map from USGS data">
+<meta name="theme-color" content="#DD2C00">
+<link rel="preconnect" href="https://earthquake.usgs.gov">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
@@ -128,13 +131,18 @@ CONTROLS = """
 <label class="fld">Time window <select data-window><option value="day" selected>Past day (M4.5+ feed)</option><option value="week">Past week (M2.5+ feed)</option><option value="month">Past month (M4.5+ feed)</option></select></label>
 <label class="fld">Minimum magnitude <select data-min-mag><option value="0" selected>Any shown</option><option value="4.5">4.5+</option><option value="5.5">5.5+</option><option value="6.5">6.5+</option><option value="7.5">7.5+</option></select></label>
 <label class="fld">Sort by <select data-sort><option value="time" selected>Newest first</option><option value="magnitude">Largest first</option></select></label>
+<label class="fld">Search place <input type="search" data-place-search maxlength="60" placeholder="e.g. Japan, Alaska, Chile"></label>
 </div>
+<p><button class="btn ghost" type="button" data-download-csv>Download these events (CSV)</button> <span class="small">Downloads exactly the recorded events matching the filters above, with UTC times and USGS links.</span></p>
 <p class="small">Feed names are USGS's own; the week feed occasionally includes events marginally below M2.5. The minimum-magnitude filter above always applies exactly.</p>
 <p data-count class="result-count"></p>
 <div class="quake-list" data-quake-list></div>
 <p><button class="btn ghost" type="button" data-show-more hidden>Show more events</button></p>
 <div class="detail" data-detail><h2>Earthquake details</h2><p>Select any event in the list — or click near it on the map — to see its magnitude, place, local time, depth, tsunami flag and the official USGS event page.</p></div>
 """
+# Today page: same list controls WITHOUT the time-window switch — its stats are
+# labelled past-24-hours M2.5+, so the feed must never silently change under them.
+CONTROLS_TODAY = re.sub(r'<label class="fld">Time window.*?</label>\n', '', CONTROLS, flags=re.S)
 SAVED_BLOCK = """
 <section><h2>Saved places — latest near my places</h2>
 <p>Save a place once and QuakeLive re-checks the live feed for the latest event near it, every time you visit. Places are stored only in this browser (localStorage) — nothing is uploaded.</p>
@@ -157,8 +165,8 @@ FAQS = [
 ]
 
 PAGES = {}
-PAGES["index.html"] = page("QuakeLive — Live Earthquake Map: What Just Shook, Near You",
- "Live earthquake map from USGS data — latest recorded quakes worldwide, biggest board, near-me distances, saved places. Free, no sign-up, no prediction claims.",
+PAGES["index.html"] = page("Earthquakes Today: Live Earthquake Map & Latest Quakes | QuakeLive",
+ "Live earthquake map of the latest recorded earthquakes worldwide from USGS — earthquakes today, near-me distances, biggest board, saved places. Free.",
  "/", f"""
 <section class="hero"><p class="kicker">Free · No sign-up · Live USGS data</p>
 <h1>What just shook — <span>and was it near you?</span></h1>
@@ -177,10 +185,16 @@ PAGES["index.html"] = page("QuakeLive — Live Earthquake Map: What Just Shook, 
 <div class="step"><strong>No prediction claims</strong>Recorded events only, stated plainly. Anyone claiming to predict earthquakes is not telling the truth.</div>
 <div class="step"><strong>Places that re-check</strong>Saved places re-check the live feed on every visit, so 'latest near home' is always current.</div>
 </div></section>
+<section><h2>Start with your question</h2><div class="steps">
+<div class="step"><strong><a href="/today/">Earthquakes today</a></strong>How many recorded M2.5+ earthquakes in the past 24 hours, and which was strongest?</div>
+<div class="step"><strong><a href="/near-me/">Earthquake near me</a></strong>The recorded events closest to you this week, sorted by real distance.</div>
+<div class="step"><strong><a href="/biggest/">Biggest this month</a></strong>The largest recorded earthquakes of the past month, ranked live.</div>
+<div class="step"><strong><a href="/energy-calculator/">Magnitude energy calculator</a></strong>How much more energy does an M7 release than an M6? Compare any two magnitudes.</div>
+</div></section>
 <section><h2>Questions, answered honestly</h2>{faq_html(FAQS)}</section>
 """, faq_ld(FAQS) + app_ld("QuakeLive", "/"), feed="day")
 
-PAGES["biggest/index.html"] = page("Biggest Earthquakes This Month — QuakeLive",
+PAGES["biggest/index.html"] = page("Biggest Earthquakes This Month — Largest Recent Quakes | QuakeLive",
  "The largest recorded earthquakes of the past month, ranked by magnitude from the USGS month feed, with place, local time and depth.",
  "/biggest/", f"""
 <section class="hero"><p class="kicker">Biggest board · USGS month feed</p><h1>Biggest earthquakes <span>this month</span></h1>
@@ -191,10 +205,11 @@ PAGES["biggest/index.html"] = page("Biggest Earthquakes This Month — QuakeLive
 <div class="ad-slot" data-slot="page-mid"></div>
 <section><h2>Significant events this month</h2><p>Events USGS itself flags as significant (its significant-month feed), ranked by magnitude, with the USGS impact estimate (PAGER) and felt-report counts where published.</p>
 <div class="tbl-wrap"><table class="data"><thead><tr><th>Magnitude</th><th>Place</th><th>When</th><th>USGS impact (PAGER)</th><th>Felt</th></tr></thead><tbody data-significant><tr><td colspan="5">Loading significant events…</td></tr></tbody></table></div></section>
+<section><h2>Just today?</h2><p>For the past 24 hours only — count, strongest and most recent recorded M2.5+ events — see <a href="/today/">earthquakes today</a>.</p></section>
 <section><h2>Want the all-time list?</h2><p>The largest earthquakes ever recorded — Valdivia 1960, Alaska 1964, Sumatra 2004 and the rest — are on the <a href="/largest-earthquakes/">largest recorded earthquakes</a> page, with the <a href="/magnitude/">magnitude guide</a> explaining what those numbers mean.</p></section>
 """, feed="month")
 
-PAGES["near-me/index.html"] = page("Earthquake Near Me — QuakeLive",
+PAGES["near-me/index.html"] = page("Earthquake Near Me Today — Latest Quakes Near You | QuakeLive",
  "Find recorded earthquakes nearest you: one tap, real distances from the USGS week feed, no location stored, plus saved places that re-check on every visit.",
  "/near-me/", f"""
 <section class="hero"><p class="kicker">Near me · No location stored</p><h1>Earthquakes <span>near you</span></h1>
@@ -219,8 +234,62 @@ PAGES["magnitude/index.html"] = page("Magnitude Explained: What M5, M6, M7 Reall
 <tr><td>7.5+</td><td>Purple</td><td>Great — severe, widespread damage; the largest recorded was M9.5.</td></tr>
 </tbody></table>
 <h2>Magnitude is not intensity</h2><p>Magnitude is one number for the whole event, measured at the source. Intensity is how strongly a particular place shook — it depends on distance, depth and local ground. A deep M6 can be felt less than a shallow M5 nearby. Depth matters too, which is why every event on QuakeLive shows its depth beside its magnitude.</p>
+<h2>Richter scale vs moment magnitude</h2><p>News reports still say "Richter scale", but modern agencies — including USGS — report <strong>moment magnitude (Mw)</strong> for larger earthquakes. Charles Richter's 1935 local magnitude scale was designed for moderate earthquakes in southern California and saturates above about M7, so it cannot separate a great M8 from an M9. Moment magnitude is tied to the physical size of the fault rupture, does not saturate, and is calibrated to agree with Richter where Richter works — so "M6.1" means about the same either way, but the modern figure is moment magnitude. Every event on QuakeLive shows the magnitude type USGS used for that event in its detail panel.</p>
+<h2>Compare two magnitudes yourself</h2><p>Each whole step up is about 32 times more energy: an M7 releases roughly 1,000 times the energy of an M5. Use the <a href="/energy-calculator/">earthquake energy calculator</a> to compare any two magnitudes, then see the <a href="/today/">strongest recorded earthquake today</a> in context.</p>
 <h2>Why numbers get revised</h2><p>USGS publishes quickly, then refines as more stations report. A magnitude moving from 6.1 to 6.3 an hour later is normal science, not an error being hidden.</p></section>
 """)
+
+
+TODAY_FAQS = [
+ ("How many earthquakes were there today?", "The number at the top of this page is the live count of magnitude 2.5 and above earthquakes USGS has recorded worldwide in the past 24 hours. Smaller earthquakes happen constantly and are recorded by local networks, but they are not in this global feed, so this page never claims to count every tremor on Earth."),
+ ("What was the biggest earthquake today?", "The strongest card on this page shows the largest recorded event in the USGS past-24-hours M2.5+ feed, updated live. For the past month, see the Biggest board."),
+ ("Was there an earthquake near me today?", "Use the Near me page: it sorts the past week's recorded events by distance from you, on your device, with nothing stored. You can also search this page's list by place name."),
+ ("Can this page tell me if an earthquake is coming?", "No. Nobody can predict earthquakes. This page reports only earthquakes already recorded by USGS instruments in the past 24 hours."),
+]
+PAGES["today/index.html"] = page("Earthquakes Today — Latest in the Last 24 Hours | QuakeLive",
+ "Earthquakes today, live from USGS: how many recorded M2.5+ earthquakes in the last 24 hours, the strongest and most recent, on a map with place search. Free.",
+ "/today/", f"""
+<section class="hero"><p class="kicker">Earthquakes today · Live USGS past-24-hours feed (M2.5+)</p>
+<h1>Earthquakes <span>today</span> — the last 24 hours</h1>
+<p class="lede">Was there an earthquake today? These are the earthquakes USGS instruments have <strong>already recorded</strong> worldwide in the past 24 hours at magnitude 2.5 and above — counted, ranked and mapped live. Smaller quakes are recorded by local networks and are not in this global feed.</p>
+<p class="small"><strong>Honest limitation:</strong> recorded events only — nobody can predict earthquakes.</p></section>
+<div class="stat-grid" data-today-stats aria-live="polite"></div>
+{MAP_BLOCK}
+<div class="pulse" data-pulse aria-live="polite"></div>
+<section><h2>Latest earthquakes today</h2><p>Newest first by default. Search by place name — try a country or region — filter by minimum magnitude, or sort largest first. Tap any event for depth, local time and its official USGS page.</p></section>
+{CONTROLS_TODAY}
+<div class="ad-slot" data-slot="page-mid"></div>
+<section><h2>Near you, or bigger?</h2><p>For distances from your own location see <a href="/near-me/">earthquake near me</a>; for the past month see the <a href="/biggest/">biggest earthquakes this month</a>; for what the numbers mean see the <a href="/magnitude/">magnitude guide</a>.</p></section>
+<section><h2>Questions about today</h2>{faq_html(TODAY_FAQS)}</section>
+""", faq_ld(TODAY_FAQS) + app_ld("QuakeLive Earthquakes Today", "/today/"), feed="day25")
+
+ENERGY_FAQS = [
+ ("How much stronger is a magnitude 7 than a magnitude 6?", "A magnitude 7 releases about 32 times more energy than a magnitude 6, and its recorded wave amplitude is 10 times larger. Two whole steps — M7 versus M5 — is about 1,000 times the energy."),
+ ("Is there a maximum magnitude?", "The largest recorded earthquake was M9.5 (Valdivia, Chile, 1960). There is no fixed top to the scale; it is logarithmic and open-ended, though the Earth's faults limit how large an earthquake can physically be."),
+ ("Does more energy always mean more damage?", "No. Damage at a place depends on depth, distance from the epicentre, local ground and building quality as well as magnitude. A shallow M5 under a city can shake it harder than a deep M7 far away."),
+]
+PAGES["energy-calculator/index.html"] = page("Earthquake Energy Calculator — Compare Magnitudes | QuakeLive",
+ "Free earthquake energy calculator: compare any two magnitudes and see how many times more energy and wave amplitude the larger releases, explained plainly.",
+ "/energy-calculator/", f"""
+<section class="hero"><p class="kicker">Free · No sign-up · Works offline in your browser</p>
+<h1>Earthquake energy <span>calculator</span></h1>
+<p class="lede">How much stronger is one earthquake than another? Move the two sliders — the comparison updates instantly. Each whole magnitude step is 10 times the recorded wave amplitude and about 32 times the energy released.</p></section>
+<section class="energy-tool"><h2>Compare two magnitudes</h2>
+<div class="controls">
+<label class="fld">First earthquake <span class="mag-val" data-mag-a-val>M 7.0</span><input type="range" data-mag-a min="1" max="9.5" step="0.1" value="7"></label>
+<label class="fld">Second earthquake <span class="mag-val" data-mag-b-val>M 6.0</span><input type="range" data-mag-b min="1" max="9.5" step="0.1" value="6"></label>
+</div>
+<div data-energy-out aria-live="polite"></div></section>
+<div class="ad-slot" data-slot="page-mid"></div>
+<section><h2>Worked examples</h2><table class="data"><thead><tr><th>Comparison</th><th>More energy</th><th>Larger amplitude</th></tr></thead><tbody>
+<tr><td>M6 vs M5</td><td>About 32×</td><td>10×</td></tr>
+<tr><td>M7 vs M5</td><td>About 1,000×</td><td>100×</td></tr>
+<tr><td>M9 vs M5</td><td>About 1 million×</td><td>10,000×</td></tr>
+<tr><td>M9.5 (Valdivia 1960, largest recorded) vs M7</td><td>About 5,600×</td><td>About 316×</td></tr>
+</tbody></table>
+<p>Energy is measured at the source. How strongly a particular place shakes is <em>intensity</em>, and it also depends on depth, distance and local ground — the <a href="/magnitude/">magnitude guide</a> explains the difference, and <a href="/today/">earthquakes today</a> shows today's strongest recorded event live.</p></section>
+<section><h2>Questions</h2>{faq_html(ENERGY_FAQS)}</section>
+""", faq_ld(ENERGY_FAQS) + app_ld("QuakeLive Earthquake Energy Calculator", "/energy-calculator/"))
 
 LARGEST = [("1960 — Valdivia, Chile", "9.5", "The largest earthquake ever recorded by instruments, off the coast of southern Chile on 22 May 1960."),
  ("1964 — Prince William Sound, Alaska, USA", "9.2", "The Great Alaska earthquake of 27 March 1964 — the largest recorded in North America."),
@@ -269,7 +338,7 @@ PAGES["about/index.html"] = page("About QuakeLive — A Live USGS Earthquake Exp
 <section class="hero"><h1>About <span>QuakeLive</span></h1></section>
 <section><p>QuakeLive exists because the official earthquake page is built for scientists and the commercial trackers are built for ads. This one does a single job — <em>what just shook, and was it near me?</em> — over the same official data, presented plainly.</p>
 <h2>How it works</h2><ul class="notes">
-<li><strong>Data:</strong> USGS GeoJSON summary feeds — <code>4.5_day</code>, <code>2.5_week</code>, <code>4.5_month</code>, plus <code>significant_month</code> on the Biggest page — fetched by your browser at runtime, auto-refreshed every five minutes. The status line on each live page shows when USGS published the feed and how old it is. No key, no server copy.</li>
+<li><strong>Data:</strong> USGS GeoJSON summary feeds — <code>4.5_day</code>, <code>2.5_week</code>, <code>4.5_month</code>, plus <code>significant_month</code> on the Biggest page and <code>2.5_day</code> on the Today page — fetched by your browser at runtime, auto-refreshed every five minutes. The status line on each live page shows when USGS published the feed and how old it is. No key, no server copy.</li>
 <li><strong>Map:</strong> drawn by the site itself — a dotted world from a small built-in coarse land outline on a canvas. No external map tiles and no third-party map library.</li>
 <li><strong>Distances:</strong> haversine great-circle distances, computed on your device.</li>
 <li><strong>Saved places:</strong> stored only in your browser's local storage.</li></ul>

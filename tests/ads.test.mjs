@@ -30,6 +30,6 @@ const home = read("index.html");
 check("homepage: page-top + in-content + page-bottom slots", count(home, "page-top") === 1 && count(home, "in-content") === 1 && count(home, "page-bottom") === 1);
 check("homepage: honest limitation line present", home.includes("nobody can predict earthquakes"));
 check("homepage: canonical is quakelive.pages.dev", home.includes('<link rel="canonical" href="https://quakelive.pages.dev/">'));
-for (const rel of ["biggest/index.html", "near-me/index.html"]) check(`${rel}: page-mid slot`, count(read(rel), "page-mid") === 1);
+for (const rel of ["biggest/index.html", "near-me/index.html", "today/index.html", "energy-calculator/index.html"]) check(`${rel}: page-mid slot`, count(read(rel), "page-mid") === 1);
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

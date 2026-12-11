@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earthquakes Today — Latest in the Last 24 Hours | QuakeLive</title>
+<meta name="description" content="Earthquakes today, live from USGS: how many recorded M2.5+ earthquakes in the last 24 hours, the strongest and most recent, on a map with place search. Free.">
+<link rel="canonical" href="https://quakelive.pages.dev/today/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuakeLive">
+<meta property="og:title" content="Earthquakes Today — Latest in the Last 24 Hours | QuakeLive">
+<meta property="og:description" content="Earthquakes today, live from USGS: how many recorded M2.5+ earthquakes in the last 24 hours, the strongest and most recent, on a map with place search. Free.">
+<meta property="og:url" content="https://quakelive.pages.dev/today/">
+<meta property="og:image" content="https://quakelive.pages.dev/assets/og.png">
+<meta property="og:image:alt" content="QuakeLive — live earthquake map from USGS data">
+<meta name="theme-color" content="#DD2C00">
+<link rel="preconnect" href="https://earthquake.usgs.gov">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Earthquakes Today — Latest in the Last 24 Hours | QuakeLive">
+<meta name="twitter:description" content="Earthquakes today, live from USGS: how many recorded M2.5+ earthquakes in the last 24 hours, the strongest and most recent, on a map with place search. Free.">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"QuakeLive","url":"https://quakelive.pages.dev/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many earthquakes were there today?", "acceptedAnswer": {"@type": "Answer", "text": "The number at the top of this page is the live count of magnitude 2.5 and above earthquakes USGS has recorded worldwide in the past 24 hours. Smaller earthquakes happen constantly and are recorded by local networks, but they are not in this global feed, so this page never claims to count every tremor on Earth."}}, {"@type": "Question", "name": "What was the biggest earthquake today?", "acceptedAnswer": {"@type": "Answer", "text": "The strongest card on this page shows the largest recorded event in the USGS past-24-hours M2.5+ feed, updated live. For the past month, see the Biggest board."}}, {"@type": "Question", "name": "Was there an earthquake near me today?", "acceptedAnswer": {"@type": "Answer", "text": "Use the Near me page: it sorts the past week's recorded events by distance from you, on your device, with nothing stored. You can also search this page's list by place name."}}, {"@type": "Question", "name": "Can this page tell me if an earthquake is coming?", "acceptedAnswer": {"@type": "Answer", "text": "No. Nobody can predict earthquakes. This page reports only earthquakes already recorded by USGS instruments in the past 24 hours."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "QuakeLive Earthquakes Today", "url": "https://quakelive.pages.dev/today/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "QuakeLive", "item": "https://quakelive.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Earthquakes Today", "item": "https://quakelive.pages.dev/today/"}]}</script>
+</head>
+<body data-feed="day25">
+<header class="site-head"><div class="head-in">
+<a class="brand" href="/"><img class="logo-mark" src="/assets/img/logo.svg" alt="" width="38" height="38">Quake<span>Live</span></a>
+<nav><a href="/">Live Map</a><a href="/today/">Today</a><a href="/biggest/">Biggest</a><a href="/near-me/">Near Me</a><a href="/magnitude/">Magnitude Guide</a><a href="/energy-calculator/">Energy Calculator</a><a href="/largest-earthquakes/">Largest Ever</a><a href="/safety/">Safety</a><a href="/faq/">FAQ</a><a href="/about/">About</a></nav>
+</div></header>
+<main>
+<div class="ad-slot leader-slot" data-slot="page-top"></div>
+
+<section class="hero"><p class="kicker">Earthquakes today · Live USGS past-24-hours feed (M2.5+)</p>
+<h1>Earthquakes <span>today</span> — the last 24 hours</h1>
+<p class="lede">Was there an earthquake today? These are the earthquakes USGS instruments have <strong>already recorded</strong> worldwide in the past 24 hours at magnitude 2.5 and above — counted, ranked and mapped live. Smaller quakes are recorded by local networks and are not in this global feed.</p>
+<p class="small"><strong>Honest limitation:</strong> recorded events only — nobody can predict earthquakes.</p></section>
+<div class="stat-grid" data-today-stats aria-live="polite"></div>
+
+<div class="map-wrap"><canvas data-map width="1080" height="540" aria-label="World map of recorded earthquakes"></canvas></div>
+<div class="legend"><span><span class="dot" style="background:#F9A825"></span>Under 4.5 / minor</span><span><span class="dot" style="background:#FB8C00"></span>4.5–5.4</span><span><span class="dot" style="background:#DD2C00"></span>5.5–6.4</span><span><span class="dot" style="background:#B71C1C"></span>6.5–7.4</span><span><span class="dot" style="background:#6A1B9A"></span>7.5+</span><span class="small">Map: self-drawn dotted world outline — no external map tiles.</span></div>
+<p class="dict-status" data-status role="status">Loading live data from USGS…</p>
+<noscript><p class="no-results">QuakeLive needs JavaScript to fetch live data from USGS — with JavaScript off, no events can be shown.</p></noscript>
+
+<div class="pulse" data-pulse aria-live="polite"></div>
+<section><h2>Latest earthquakes today</h2><p>Newest first by default. Search by place name — try a country or region — filter by minimum magnitude, or sort largest first. Tap any event for depth, local time and its official USGS page.</p></section>
+
+<div class="controls">
+<label class="fld">Minimum magnitude <select data-min-mag><option value="0" selected>Any shown</option><option value="4.5">4.5+</option><option value="5.5">5.5+</option><option value="6.5">6.5+</option><option value="7.5">7.5+</option></select></label>
+<label class="fld">Sort by <select data-sort><option value="time" selected>Newest first</option><option value="magnitude">Largest first</option></select></label>
+<label class="fld">Search place <input type="search" data-place-search maxlength="60" placeholder="e.g. Japan, Alaska, Chile"></label>
+</div>
+<p><button class="btn ghost" type="button" data-download-csv>Download these events (CSV)</button> <span class="small">Downloads exactly the recorded events matching the filters above, with UTC times and USGS links.</span></p>
+<p class="small">Feed names are USGS's own; the week feed occasionally includes events marginally below M2.5. The minimum-magnitude filter above always applies exactly.</p>
+<p data-count class="result-count"></p>
+<div class="quake-list" data-quake-list></div>
+<p><button class="btn ghost" type="button" data-show-more hidden>Show more events</button></p>
+<div class="detail" data-detail><h2>Earthquake details</h2><p>Select any event in the list — or click near it on the map — to see its magnitude, place, local time, depth, tsunami flag and the official USGS event page.</p></div>
+
+<div class="ad-slot" data-slot="page-mid"></div>
+<section><h2>Near you, or bigger?</h2><p>For distances from your own location see <a href="/near-me/">earthquake near me</a>; for the past month see the <a href="/biggest/">biggest earthquakes this month</a>; for what the numbers mean see the <a href="/magnitude/">magnitude guide</a>.</p></section>
+<section><h2>Questions about today</h2><h3>How many earthquakes were there today?</h3><p>The number at the top of this page is the live count of magnitude 2.5 and above earthquakes USGS has recorded worldwide in the past 24 hours. Smaller earthquakes happen constantly and are recorded by local networks, but they are not in this global feed, so this page never claims to count every tremor on Earth.</p><h3>What was the biggest earthquake today?</h3><p>The strongest card on this page shows the largest recorded event in the USGS past-24-hours M2.5+ feed, updated live. For the past month, see the Biggest board.</p><h3>Was there an earthquake near me today?</h3><p>Use the Near me page: it sorts the past week's recorded events by distance from you, on your device, with nothing stored. You can also search this page's list by place name.</p><h3>Can this page tell me if an earthquake is coming?</h3><p>No. Nobody can predict earthquakes. This page reports only earthquakes already recorded by USGS instruments in the past 24 hours.</p></section>
+<div class="ad-slot" data-slot="page-bottom"></div>
+</main>
+<section class="sisters"><h2>Related sites</h2><div class="sister-grid"><a class="sister-card" style="--sc:#283593" href="https://eta-atlas.pages.dev"><span class="sister-mark">E</span><span class="sister-body"><strong>ETA Atlas</strong><span>ETA, ESTA & ETIAS checker</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#00695C" href="https://arrival-atlas.pages.dev"><span class="sister-mark">A</span><span class="sister-body"><strong>Arrival Atlas</strong><span>Digital arrival forms guide</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#6A1B9A" href="https://canipackit.pages.dev"><span class="sister-mark">C</span><span class="sister-body"><strong>CanIPackIt</strong><span>Food & customs packing checker</span></span><span class="sister-go">Open →</span></a></div></section>
+
+<footer class="site-foot"><div class="site-foot-in">
+<p><strong>QuakeLive</strong> — what just shook, and near you. Live data from USGS, checked 11 December 2026.</p>
+<p class="foot-note">QuakeLive reports earthquakes already recorded and published by the U.S. Geological Survey (USGS). It does not predict earthquakes — nobody can. Times, magnitudes and locations are USGS figures and may be revised by USGS after first publication.</p>
+<p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/safety/">Safety</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/4486e6c2217f417fdb6febfe13bf228f" target="_blank" rel="sponsored noopener">Sponsored</a></p>
+</div></footer>
+<script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/quake-core.js" defer></script>
+<script src="/assets/js/world-data.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+</body></html>

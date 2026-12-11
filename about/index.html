@@ -12,6 +12,9 @@
 <meta property="og:description" content="QuakeLive is a free live earthquake map built on public USGS GeoJSON feeds: self-drawn world map, filters, biggest board, near-me distances and saved places.">
 <meta property="og:url" content="https://quakelive.pages.dev/about/">
 <meta property="og:image" content="https://quakelive.pages.dev/assets/og.png">
+<meta property="og:image:alt" content="QuakeLive — live earthquake map from USGS data">
+<meta name="theme-color" content="#DD2C00">
+<link rel="preconnect" href="https://earthquake.usgs.gov">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="About QuakeLive — A Live USGS Earthquake Explorer">
 <meta name="twitter:description" content="QuakeLive is a free live earthquake map built on public USGS GeoJSON feeds: self-drawn world map, filters, biggest board, near-me distances and saved places.">
@@ -28,7 +31,7 @@
 <body>
 <header class="site-head"><div class="head-in">
 <a class="brand" href="/"><img class="logo-mark" src="/assets/img/logo.svg" alt="" width="38" height="38">Quake<span>Live</span></a>
-<nav><a href="/">Live Map</a><a href="/biggest/">Biggest</a><a href="/near-me/">Near Me</a><a href="/magnitude/">Magnitude Guide</a><a href="/largest-earthquakes/">Largest Ever</a><a href="/safety/">Safety</a><a href="/faq/">FAQ</a><a href="/about/">About</a></nav>
+<nav><a href="/">Live Map</a><a href="/today/">Today</a><a href="/biggest/">Biggest</a><a href="/near-me/">Near Me</a><a href="/magnitude/">Magnitude Guide</a><a href="/energy-calculator/">Energy Calculator</a><a href="/largest-earthquakes/">Largest Ever</a><a href="/safety/">Safety</a><a href="/faq/">FAQ</a><a href="/about/">About</a></nav>
 </div></header>
 <main>
 <div class="ad-slot leader-slot" data-slot="page-top"></div>
@@ -36,17 +39,17 @@
 <section class="hero"><h1>About <span>QuakeLive</span></h1></section>
 <section><p>QuakeLive exists because the official earthquake page is built for scientists and the commercial trackers are built for ads. This one does a single job — <em>what just shook, and was it near me?</em> — over the same official data, presented plainly.</p>
 <h2>How it works</h2><ul class="notes">
-<li><strong>Data:</strong> USGS GeoJSON summary feeds — <code>4.5_day</code>, <code>2.5_week</code>, <code>4.5_month</code>, plus <code>significant_month</code> on the Biggest page — fetched by your browser at runtime, auto-refreshed every five minutes. The status line on each live page shows when USGS published the feed and how old it is. No key, no server copy.</li>
+<li><strong>Data:</strong> USGS GeoJSON summary feeds — <code>4.5_day</code>, <code>2.5_week</code>, <code>4.5_month</code>, plus <code>significant_month</code> on the Biggest page and <code>2.5_day</code> on the Today page — fetched by your browser at runtime, auto-refreshed every five minutes. The status line on each live page shows when USGS published the feed and how old it is. No key, no server copy.</li>
 <li><strong>Map:</strong> drawn by the site itself — a dotted world from a small built-in coarse land outline on a canvas. No external map tiles and no third-party map library.</li>
 <li><strong>Distances:</strong> haversine great-circle distances, computed on your device.</li>
 <li><strong>Saved places:</strong> stored only in your browser's local storage.</li></ul>
-<h2>What QuakeLive is not</h2><p>QuakeLive reports earthquakes already recorded and published by the U.S. Geological Survey (USGS). It does not predict earthquakes — nobody can. Times, magnitudes and locations are USGS figures and may be revised by USGS after first publication.</p><p class="small">Facts checked 9 December 2026.</p></section>
+<h2>What QuakeLive is not</h2><p>QuakeLive reports earthquakes already recorded and published by the U.S. Geological Survey (USGS). It does not predict earthquakes — nobody can. Times, magnitudes and locations are USGS figures and may be revised by USGS after first publication.</p><p class="small">Facts checked 11 December 2026.</p></section>
 <div class="ad-slot" data-slot="page-bottom"></div>
 </main>
 <section class="sisters"><h2>Related sites</h2><div class="sister-grid"><a class="sister-card" style="--sc:#283593" href="https://eta-atlas.pages.dev"><span class="sister-mark">E</span><span class="sister-body"><strong>ETA Atlas</strong><span>ETA, ESTA & ETIAS checker</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#00695C" href="https://arrival-atlas.pages.dev"><span class="sister-mark">A</span><span class="sister-body"><strong>Arrival Atlas</strong><span>Digital arrival forms guide</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#6A1B9A" href="https://canipackit.pages.dev"><span class="sister-mark">C</span><span class="sister-body"><strong>CanIPackIt</strong><span>Food & customs packing checker</span></span><span class="sister-go">Open →</span></a></div></section>
 
 <footer class="site-foot"><div class="site-foot-in">
-<p><strong>QuakeLive</strong> — what just shook, and near you. Live data from USGS, checked 9 December 2026.</p>
+<p><strong>QuakeLive</strong> — what just shook, and near you. Live data from USGS, checked 11 December 2026.</p>
 <p class="foot-note">QuakeLive reports earthquakes already recorded and published by the U.S. Geological Survey (USGS). It does not predict earthquakes — nobody can. Times, magnitudes and locations are USGS figures and may be revised by USGS after first publication.</p>
 <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/safety/">Safety</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/4486e6c2217f417fdb6febfe13bf228f" target="_blank" rel="sponsored noopener">Sponsored</a></p>
 </div></footer>

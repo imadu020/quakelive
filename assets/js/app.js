@@ -8,7 +8,7 @@
   "use strict";
   var C = window.QuakeCore; if (!C) return;
   var PAGE_SIZE = 100;
-  var state = { window: "day", minMag: 0, sort: "time", quakes: [], selected: null, myLat: null, myLng: null, picked: null, showN: PAGE_SIZE, generated: null, fetchedAt: null, feedSwitched: false };
+  var state = { window: "day", minMag: 0, sort: "time", quakes: [], selected: null, myLat: null, myLng: null, picked: null, showN: PAGE_SIZE, query: "", generated: null, fetchedAt: null, feedSwitched: false };
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function fmtTime(ts) { try { return new Date(ts).toLocaleString(); } catch (e) { return String(ts); } }
@@ -78,10 +78,10 @@
 
   function renderList(quakes) {
     var list = $("[data-quake-list]"); if (!list) return;
-    var filtered = C.sortQuakes(C.filterQuakes(quakes, { minMag: state.minMag }), state.sort);
+    var filtered = C.sortQuakes(C.searchQuakes(C.filterQuakes(quakes, { minMag: state.minMag }), state.query), state.sort);
     var shown = filtered.slice(0, state.showN);
     var count = $("[data-count]");
-    if (count) count.textContent = filtered.length === 0 ? "No recorded events match these filters" :
+    if (count) count.textContent = filtered.length === 0 ? (state.query ? "No recorded events in this feed match \u201c" + state.query + "\u201d — try a shorter place name, or widen the time window" : "No recorded events match these filters") :
       "Showing " + shown.length + " of " + filtered.length + " recorded events" + (shown.length < filtered.length ? " — use Show more or narrow the filters" : "");
     list.innerHTML = shown.map(function (q) {
       return '<button type="button" class="quake-row" data-quake-id="' + esc(q.id) + '">' + badge(q) + "<span class='q-place'>" + esc(q.place) + "</span><span class='q-time' title='" + esc(fmtTime(q.time)) + "'>" + esc(C.fmtAgo(q.time)) + "</span></button>";
@@ -134,14 +134,60 @@
     return s;
   }
 
+
+  function renderTodayStats() {
+    var el = $("[data-today-stats]"); if (!el) return;
+    if (!state.quakes.length) { el.innerHTML = "<p class='no-results'>Loading the past-24-hours feed from USGS…</p>"; return; }
+    var st = C.feedStats(state.quakes);
+    function card(big, label, sub) { return "<div class='stat-card'><span class='stat-big'>" + big + "</span><span class='stat-label'>" + label + "</span>" + (sub ? "<span class='stat-sub'>" + sub + "</span>" : "") + "</div>"; }
+    el.innerHTML =
+      card(st.count, "recorded M2.5+ earthquakes, past 24 hours", "In the USGS past-day feed — smaller quakes are recorded locally and are not in this feed") +
+      card("M " + C.fmtMag(st.strongest.mag), "strongest in the past 24 hours", esc(st.strongest.place) + " · " + esc(C.fmtAgo(st.strongest.time))) +
+      card("M " + C.fmtMag(st.newest.mag), "most recent recorded event", esc(st.newest.place) + " · " + esc(C.fmtAgo(st.newest.time))) +
+      card(st.m5plus, "events of M5.0 or above", st.m6plus + " of M6.0 or above") +
+      card(st.tsunamiFlagged, "tsunami-flagged by USGS", st.tsunamiFlagged ? "Follow official local warnings for flagged events" : "No event in this feed carries a USGS tsunami flag");
+  }
+
+  function initEnergy() {
+    var a = $("[data-mag-a]"), b = $("[data-mag-b]"), out = $("[data-energy-out]");
+    if (!a || !b || !out) return;
+    function upd() {
+      var ma = Number(a.value), mb = Number(b.value);
+      var va = $("[data-mag-a-val]"), vb = $("[data-mag-b-val]");
+      if (va) va.textContent = "M " + ma.toFixed(1); if (vb) vb.textContent = "M " + mb.toFixed(1);
+      if (ma === mb) { out.innerHTML = "<p class='near-verdict'><strong>Same magnitude.</strong> An M " + ma.toFixed(1) + " and an M " + mb.toFixed(1) + " release the same energy at the source — how strongly a place shakes still depends on depth, distance and local ground.</p>"; return; }
+      var big = Math.max(ma, mb), small = Math.min(ma, mb);
+      out.innerHTML = "<div class='stat-grid'>" +
+        "<div class='stat-card'><span class='stat-big'>" + C.fmtRatio(C.energyRatio(big, small)) + "×</span><span class='stat-label'>more energy released</span><span class='stat-sub'>M " + big.toFixed(1) + " compared with M " + small.toFixed(1) + "</span></div>" +
+        "<div class='stat-card'><span class='stat-big'>" + C.fmtRatio(C.amplitudeRatio(big, small)) + "×</span><span class='stat-label'>larger recorded wave amplitude</span><span class='stat-sub'>Each whole magnitude step is 10× amplitude and about 32× energy</span></div></div>" +
+        "<p class='near-verdict'>So an <strong>M " + big.toFixed(1) + "</strong> earthquake releases about <strong>" + C.fmtRatio(C.energyRatio(big, small)) + " times</strong> the energy of an <strong>M " + small.toFixed(1) + "</strong>. Magnitude is one number for the whole event; shaking at any one place also depends on depth and distance — see the <a href='/magnitude/'>magnitude guide</a>.</p>";
+    }
+    a.addEventListener("input", upd); b.addEventListener("input", upd); upd();
+  }
+
   function renderAll() {
     renderList(state.quakes);
     /* Pages with a map but no list (Near Me) still need their events drawn. */
+
+    var searchEl = $("[data-place-search]");
+    if (searchEl) searchEl.addEventListener("input", function () { state.query = searchEl.value.trim(); state.showN = PAGE_SIZE; renderList(state.quakes); });
+    var csvBtn = $("[data-download-csv]");
+    if (csvBtn) csvBtn.addEventListener("click", function () {
+      var rows = C.sortQuakes(C.searchQuakes(C.filterQuakes(state.quakes, { minMag: state.minMag }), state.query), state.sort);
+      if (!rows.length) { csvBtn.textContent = "Nothing to download — no events match"; setTimeout(function(){csvBtn.textContent="Download these events (CSV)";},2600); return; }
+      var blob = new Blob([C.toCsv(rows)], { type: "text/csv" });
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+      a.download = "quakelive-recorded-earthquakes.csv"; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+      if (window.noteGenuineDownload) window.noteGenuineDownload();
+    });
+    initEnergy();
     if ($("[data-map]") && !$("[data-quake-list]")) drawMap(C.filterQuakes(state.quakes, { minMag: state.minMag }));
     renderBiggest(state.quakes);
     renderPulse(state.quakes);
     renderNear();
     renderSaved();
+    renderTodayStats();
   }
 
   function feedError(err) {
@@ -152,6 +198,7 @@
     } else {
       if (s) s.innerHTML = "Feed unreachable — USGS did not respond. This is a live-data problem, not a prediction. <button type='button' class='btn ghost' data-retry>Retry</button>";
       var list = $("[data-quake-list]"); if (list) list.innerHTML = '<p class="no-results">Feed unreachable, retry — no events can be shown until USGS responds.</p>';
+      var ts = $("[data-today-stats]"); if (ts) ts.innerHTML = "<p class='no-results'>Feed unreachable — retry above; today's numbers cannot be shown until USGS responds.</p>";
       var big = $("[data-biggest]"); if (big) big.innerHTML = "<tr><td colspan='5'>Feed unreachable — retry above; no events can be shown until USGS responds.</td></tr>";
     }
     var b = $("[data-retry]"); if (b) b.addEventListener("click", load);
@@ -242,6 +289,20 @@
       } else return;
       renderSaved();
     });
+
+    var searchEl = $("[data-place-search]");
+    if (searchEl) searchEl.addEventListener("input", function () { state.query = searchEl.value.trim(); state.showN = PAGE_SIZE; renderList(state.quakes); });
+    var csvBtn = $("[data-download-csv]");
+    if (csvBtn) csvBtn.addEventListener("click", function () {
+      var rows = C.sortQuakes(C.searchQuakes(C.filterQuakes(state.quakes, { minMag: state.minMag }), state.query), state.sort);
+      if (!rows.length) { csvBtn.textContent = "Nothing to download — no events match"; setTimeout(function(){csvBtn.textContent="Download these events (CSV)";},2600); return; }
+      var blob = new Blob([C.toCsv(rows)], { type: "text/csv" });
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+      a.download = "quakelive-recorded-earthquakes.csv"; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+      if (window.noteGenuineDownload) window.noteGenuineDownload();
+    });
+    initEnergy();
     if ($("[data-map]") || $("[data-biggest]") || $("[data-near-results]") || $("[data-significant]")) { load(); renderSignificant(); setInterval(load, 300000); }
     renderSaved();
   }

@@ -6,7 +6,8 @@
     day: "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson",
     week: "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson",
     month: "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_month.geojson",
-    significant_month: "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_month.geojson"
+    significant_month: "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_month.geojson",
+    day25: "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson"
   };
   function magBucket(mag) {
     if (mag == null || isNaN(mag)) return "unknown";
@@ -92,6 +93,44 @@
       var copy = Object.assign({}, q); copy.distanceKm = haversineKm(lat, lng, q.lat, q.lng); return copy;
     }).sort(function (a, b) { return a.distanceKm - b.distanceKm; }).slice(0, limit || 10);
   }
+
+  /* Place-name search over recorded events only (substring, case-insensitive). */
+  function searchQuakes(quakes, query) {
+    var q = String(query || "").trim().toLowerCase();
+    if (!q) return quakes.slice();
+    return quakes.filter(function (x) { return String(x.place || "").toLowerCase().indexOf(q) !== -1; });
+  }
+  /* Honest summary of a feed window: counts are of THIS feed, never all quakes. */
+  function feedStats(quakes) {
+    var byMag = sortQuakes(quakes, "magnitude"), byTime = sortQuakes(quakes, "time");
+    return {
+      count: quakes.length,
+      strongest: byMag.length ? byMag[0] : null,
+      newest: byTime.length ? byTime[0] : null,
+      m5plus: quakes.filter(function (q) { return q.mag != null && q.mag >= 5; }).length,
+      m6plus: quakes.filter(function (q) { return q.mag != null && q.mag >= 6; }).length,
+      tsunamiFlagged: quakes.filter(function (q) { return q.tsunami; }).length
+    };
+  }
+  /* Magnitude comparison maths: each +1.0 is 10x amplitude, ~31.6x energy. */
+  function energyRatio(magA, magB) { return Math.pow(10, 1.5 * (Number(magA) - Number(magB))); }
+  function amplitudeRatio(magA, magB) { return Math.pow(10, Number(magA) - Number(magB)); }
+  function fmtRatio(r) {
+    if (!isFinite(r) || r <= 0) return "?";
+    if (r >= 1000000) return (r / 1000000).toFixed(r >= 10000000 ? 0 : 1).replace(/\.0$/, "") + " million";
+    if (r >= 1000) return Math.round(r).toLocaleString("en-US");
+    if (r >= 10) return String(Math.round(r));
+    return r.toFixed(1).replace(/\.0$/, "");
+  }
+  function csvCell(v) { var t = String(v == null ? "" : v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; }
+  function toCsv(quakes) {
+    var rows = [["magnitude","place","time_utc_iso","depth_km","latitude","longitude","tsunami_flag","usgs_url"]];
+    quakes.forEach(function (q) {
+      rows.push([q.mag == null ? "" : q.mag, q.place, q.time != null && q.time !== "" ? new Date(q.time).toISOString() : "",
+        q.depthKm == null ? "" : q.depthKm, q.lat, q.lng, q.tsunami ? "yes" : "no", q.url || ""]);
+    });
+    return rows.map(function (r) { return r.map(csvCell).join(","); }).join("\n") + "\n";
+  }
   var PLACES_KEY = "quakelive-saved-places";
   function loadPlaces(storage) {
     try { var raw = storage.getItem(PLACES_KEY); if (!raw) return []; var arr = JSON.parse(raw); return Array.isArray(arr) ? arr.filter(function (p) { return p && typeof p.name === "string" && typeof p.lat === "number" && typeof p.lng === "number"; }) : []; } catch (e) { return []; }
@@ -114,7 +153,7 @@
     { name: "Taipei, Taiwan", lat: 25.03, lng: 121.57 }, { name: "Port-au-Prince, Haiti", lat: 18.54, lng: -72.34 },
     { name: "Kabul, Afghanistan", lat: 34.53, lng: 69.17 }, { name: "Delhi, India", lat: 28.61, lng: 77.21 }
   ];
-  var api = { FEEDS: FEEDS, magBucket: magBucket, magColor: magColor, magTextColor: magTextColor, fmtMag: fmtMag, alertInfo: alertInfo, fmtAgo: fmtAgo, feedGenerated: feedGenerated, BUCKET_COLORS: BUCKET_COLORS, normalizeFeature: normalizeFeature, normalizeFeed: normalizeFeed, haversineKm: haversineKm, filterQuakes: filterQuakes, sortQuakes: sortQuakes, nearest: nearest, loadPlaces: loadPlaces, savePlaces: savePlaces, addPlace: addPlace, PLACES_KEY: PLACES_KEY, SEISMIC_CITIES: SEISMIC_CITIES };
+  var api = { FEEDS: FEEDS, magBucket: magBucket, magColor: magColor, magTextColor: magTextColor, fmtMag: fmtMag, alertInfo: alertInfo, fmtAgo: fmtAgo, feedGenerated: feedGenerated, BUCKET_COLORS: BUCKET_COLORS, normalizeFeature: normalizeFeature, normalizeFeed: normalizeFeed, haversineKm: haversineKm, filterQuakes: filterQuakes, sortQuakes: sortQuakes, nearest: nearest, searchQuakes: searchQuakes, feedStats: feedStats, energyRatio: energyRatio, amplitudeRatio: amplitudeRatio, fmtRatio: fmtRatio, toCsv: toCsv, loadPlaces: loadPlaces, savePlaces: savePlaces, addPlace: addPlace, PLACES_KEY: PLACES_KEY, SEISMIC_CITIES: SEISMIC_CITIES };
   global.QuakeCore = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

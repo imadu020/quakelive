@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earthquake Energy Calculator — Compare Magnitudes | QuakeLive</title>
+<meta name="description" content="Free earthquake energy calculator: compare any two magnitudes and see how many times more energy and wave amplitude the larger releases, explained plainly.">
+<link rel="canonical" href="https://quakelive.pages.dev/energy-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuakeLive">
+<meta property="og:title" content="Earthquake Energy Calculator — Compare Magnitudes | QuakeLive">
+<meta property="og:description" content="Free earthquake energy calculator: compare any two magnitudes and see how many times more energy and wave amplitude the larger releases, explained plainly.">
+<meta property="og:url" content="https://quakelive.pages.dev/energy-calculator/">
+<meta property="og:image" content="https://quakelive.pages.dev/assets/og.png">
+<meta property="og:image:alt" content="QuakeLive — live earthquake map from USGS data">
+<meta name="theme-color" content="#DD2C00">
+<link rel="preconnect" href="https://earthquake.usgs.gov">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Earthquake Energy Calculator — Compare Magnitudes | QuakeLive">
+<meta name="twitter:description" content="Free earthquake energy calculator: compare any two magnitudes and see how many times more energy and wave amplitude the larger releases, explained plainly.">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"QuakeLive","url":"https://quakelive.pages.dev/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much stronger is a magnitude 7 than a magnitude 6?", "acceptedAnswer": {"@type": "Answer", "text": "A magnitude 7 releases about 32 times more energy than a magnitude 6, and its recorded wave amplitude is 10 times larger. Two whole steps \u2014 M7 versus M5 \u2014 is about 1,000 times the energy."}}, {"@type": "Question", "name": "Is there a maximum magnitude?", "acceptedAnswer": {"@type": "Answer", "text": "The largest recorded earthquake was M9.5 (Valdivia, Chile, 1960). There is no fixed top to the scale; it is logarithmic and open-ended, though the Earth's faults limit how large an earthquake can physically be."}}, {"@type": "Question", "name": "Does more energy always mean more damage?", "acceptedAnswer": {"@type": "Answer", "text": "No. Damage at a place depends on depth, distance from the epicentre, local ground and building quality as well as magnitude. A shallow M5 under a city can shake it harder than a deep M7 far away."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "QuakeLive Earthquake Energy Calculator", "url": "https://quakelive.pages.dev/energy-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "QuakeLive", "item": "https://quakelive.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Earthquake Energy Calculator", "item": "https://quakelive.pages.dev/energy-calculator/"}]}</script>
+</head>
+<body>
+<header class="site-head"><div class="head-in">
+<a class="brand" href="/"><img class="logo-mark" src="/assets/img/logo.svg" alt="" width="38" height="38">Quake<span>Live</span></a>
+<nav><a href="/">Live Map</a><a href="/today/">Today</a><a href="/biggest/">Biggest</a><a href="/near-me/">Near Me</a><a href="/magnitude/">Magnitude Guide</a><a href="/energy-calculator/">Energy Calculator</a><a href="/largest-earthquakes/">Largest Ever</a><a href="/safety/">Safety</a><a href="/faq/">FAQ</a><a href="/about/">About</a></nav>
+</div></header>
+<main>
+<div class="ad-slot leader-slot" data-slot="page-top"></div>
+
+<section class="hero"><p class="kicker">Free · No sign-up · Works offline in your browser</p>
+<h1>Earthquake energy <span>calculator</span></h1>
+<p class="lede">How much stronger is one earthquake than another? Move the two sliders — the comparison updates instantly. Each whole magnitude step is 10 times the recorded wave amplitude and about 32 times the energy released.</p></section>
+<section class="energy-tool"><h2>Compare two magnitudes</h2>
+<div class="controls">
+<label class="fld">First earthquake <span class="mag-val" data-mag-a-val>M 7.0</span><input type="range" data-mag-a min="1" max="9.5" step="0.1" value="7"></label>
+<label class="fld">Second earthquake <span class="mag-val" data-mag-b-val>M 6.0</span><input type="range" data-mag-b min="1" max="9.5" step="0.1" value="6"></label>
+</div>
+<div data-energy-out aria-live="polite"></div></section>
+<div class="ad-slot" data-slot="page-mid"></div>
+<section><h2>Worked examples</h2><table class="data"><thead><tr><th>Comparison</th><th>More energy</th><th>Larger amplitude</th></tr></thead><tbody>
+<tr><td>M6 vs M5</td><td>About 32×</td><td>10×</td></tr>
+<tr><td>M7 vs M5</td><td>About 1,000×</td><td>100×</td></tr>
+<tr><td>M9 vs M5</td><td>About 1 million×</td><td>10,000×</td></tr>
+<tr><td>M9.5 (Valdivia 1960, largest recorded) vs M7</td><td>About 5,600×</td><td>About 316×</td></tr>
+</tbody></table>
+<p>Energy is measured at the source. How strongly a particular place shakes is <em>intensity</em>, and it also depends on depth, distance and local ground — the <a href="/magnitude/">magnitude guide</a> explains the difference, and <a href="/today/">earthquakes today</a> shows today's strongest recorded event live.</p></section>
+<section><h2>Questions</h2><h3>How much stronger is a magnitude 7 than a magnitude 6?</h3><p>A magnitude 7 releases about 32 times more energy than a magnitude 6, and its recorded wave amplitude is 10 times larger. Two whole steps — M7 versus M5 — is about 1,000 times the energy.</p><h3>Is there a maximum magnitude?</h3><p>The largest recorded earthquake was M9.5 (Valdivia, Chile, 1960). There is no fixed top to the scale; it is logarithmic and open-ended, though the Earth's faults limit how large an earthquake can physically be.</p><h3>Does more energy always mean more damage?</h3><p>No. Damage at a place depends on depth, distance from the epicentre, local ground and building quality as well as magnitude. A shallow M5 under a city can shake it harder than a deep M7 far away.</p></section>
+<div class="ad-slot" data-slot="page-bottom"></div>
+</main>
+<section class="sisters"><h2>Related sites</h2><div class="sister-grid"><a class="sister-card" style="--sc:#283593" href="https://eta-atlas.pages.dev"><span class="sister-mark">E</span><span class="sister-body"><strong>ETA Atlas</strong><span>ETA, ESTA & ETIAS checker</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#00695C" href="https://arrival-atlas.pages.dev"><span class="sister-mark">A</span><span class="sister-body"><strong>Arrival Atlas</strong><span>Digital arrival forms guide</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#6A1B9A" href="https://canipackit.pages.dev"><span class="sister-mark">C</span><span class="sister-body"><strong>CanIPackIt</strong><span>Food & customs packing checker</span></span><span class="sister-go">Open →</span></a></div></section>
+
+<footer class="site-foot"><div class="site-foot-in">
+<p><strong>QuakeLive</strong> — what just shook, and near you. Live data from USGS, checked 11 December 2026.</p>
+<p class="foot-note">QuakeLive reports earthquakes already recorded and published by the U.S. Geological Survey (USGS). It does not predict earthquakes — nobody can. Times, magnitudes and locations are USGS figures and may be revised by USGS after first publication.</p>
+<p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/safety/">Safety</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/4486e6c2217f417fdb6febfe13bf228f" target="_blank" rel="sponsored noopener">Sponsored</a></p>
+</div></footer>
+<script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/quake-core.js" defer></script>
+<script src="/assets/js/world-data.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+</body></html>
