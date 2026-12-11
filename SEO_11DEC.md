@@ -83,5 +83,10 @@ explicit negation ("nobody can predict earthquakes").
 
 ## Commit / live / IndexNow
 
-Recorded after push in the follow-up commit (code commit hash, live 200
-checks, IndexNow response).
+- Code commit: `9b0ebcd82728c965b51f0d8dca73d1e10614257e` on `main`,
+  pushed; `ls-remote` verified remote main == local HEAD.
+- Live verified after deploy: `/` 200 with new title, `/today/` 200 with
+  stat-card markup, `/energy-calculator/` 200, live sitemap = 11 URLs.
+- IndexNow: 11 page URLs + sitemap.xml submitted to api.indexnow.org —
+  HTTP 200 (first attempt via Python urllib was dropped by the remote end;
+  curl retry returned 200).
