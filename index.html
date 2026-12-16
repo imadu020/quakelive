@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Earthquakes Today: Live Earthquake Map & Latest Quakes | QuakeLive">
 <meta name="twitter:description" content="Live earthquake map of the latest recorded earthquakes worldwide from USGS — earthquakes today, near-me distances, biggest board, saved places. Free.">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=design16d">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"QuakeLive","url":"https://quakelive.pages.dev/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where does QuakeLive's data come from?", "acceptedAnswer": {"@type": "Answer", "text": "Directly from the U.S. Geological Survey (USGS) public GeoJSON feeds \u2014 the past-day, past-week and past-month summaries \u2014 fetched by your browser when the page loads and refreshed every five minutes. If a feed is unreachable, the site says so plainly and offers a retry instead of showing stale or invented data."}}, {"@type": "Question", "name": "Can QuakeLive predict earthquakes?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 and neither can anyone else. No scientist, agency or website can predict the time, place and magnitude of a future earthquake. QuakeLive reports earthquakes that have already been recorded by USGS instruments, and says so on every page."}}, {"@type": "Question", "name": "Why did a magnitude change after I first saw it?", "acceptedAnswer": {"@type": "Answer", "text": "USGS routinely revises magnitudes, depths and locations as more seismometer data arrives. The figure here is the latest USGS figure at the moment the feed was fetched."}}, {"@type": "Question", "name": "What does the tsunami flag mean?", "acceptedAnswer": {"@type": "Answer", "text": "USGS sets a tsunami flag on some events where its systems indicate a possible tsunami. It is a flag to check official local warnings \u2014 follow your local authorities and official tsunami warning centres for instructions, not this website."}}, {"@type": "Question", "name": "Does 'Near me' track me?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your location is requested only when you tap the Near me button, is used in your browser only to sort recorded events by distance, and is never stored or sent anywhere by this site."}}, {"@type": "Question", "name": "Is QuakeLive free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 completely free, no account, no sign-up."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "QuakeLive", "url": "https://quakelive.pages.dev/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -35,11 +35,10 @@
 <nav><a href="/">Live Map</a><a href="/today/">Today</a><a href="/biggest/">Biggest</a><a href="/near-me/">Near Me</a><a href="/magnitude/">Magnitude Guide</a><a href="/energy-calculator/">Energy Calculator</a><a href="/largest-earthquakes/">Largest Ever</a><a href="/safety/">Safety</a><a href="/faq/">FAQ</a><a href="/about/">About</a></nav>
 </div></header>
 <main id="main" tabindex="-1">
-<div class="ad-slot leader-slot" data-slot="page-top"></div>
 
-<section class="hero"><p class="kicker">Free · No sign-up · Live USGS data</p>
+<section class="hero">
 <h1>What just shook — <span>and was it near you?</span></h1>
-<p class="lede">Every earthquake USGS has recorded, plotted live on a world map drawn by this site itself — no external map tiles, no clutter. Filter by magnitude and time, tap any event for its depth and official USGS page, and save the places you care about.</p>
+<p class="lede">Live earthquakes from USGS, plotted on the map below. Tap any event for its depth and official page. Free, no account.</p>
 <p class="small"><strong>Honest limitation:</strong> Data: USGS, updated as published; we report recorded events — nobody can predict earthquakes.</p></section>
 
 <div class="map-wrap"><canvas data-map width="1080" height="540" aria-label="World map of recorded earthquakes"></canvas></div>
@@ -48,6 +47,7 @@
 <noscript><p class="no-results">QuakeLive needs JavaScript to fetch live data from USGS — with JavaScript off, no events can be shown.</p></noscript>
 
 <div class="pulse" data-pulse aria-live="polite"></div>
+<div class="ad-slot" data-slot="native"></div>
 <section><h2>Near me</h2><p>Tap once and see the recorded events closest to you, sorted by real distance (haversine). Your location is never stored.</p>
 <p><button class="btn" type="button" data-near-me>Near me</button></p><div data-near-results aria-live="polite"></div></section>
 
@@ -77,7 +77,8 @@
 <div class="steps" data-saved-places></div>
 </section>
 
-<section><h2>Why this one</h2><div class="steps">
+<section><div class="ad-slot leader-slot" data-slot="page-top"></div>
+<h2>Why this one</h2><div class="steps">
 <div class="step"><strong>Live, not scraped</strong>Your browser fetches the official USGS feeds directly — day (M4.5+), week (M2.5+) and month (M4.5+).</div>
 <div class="step"><strong>A map with no tiles</strong>The dotted world map is drawn from a small built-in land outline. It works fast, anywhere, with no third-party map service.</div>
 <div class="step"><strong>No prediction claims</strong>Recorded events only, stated plainly. Anyone claiming to predict earthquakes is not telling the truth.</div>
@@ -105,7 +106,7 @@
 <p class="foot-note">QuakeLive reports earthquakes already recorded and published by the U.S. Geological Survey (USGS). It does not predict earthquakes — nobody can. Times, magnitudes and locations are USGS figures and may be revised by USGS after first publication.</p>
 <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/safety/">Safety</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/4486e6c2217f417fdb6febfe13bf228f" target="_blank" rel="sponsored noopener">Sponsored</a></p>
 </div></footer>
-<script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/ads.js?v=ads16d" defer></script>
 <script src="/assets/js/quake-core.js" defer></script>
 <script src="/assets/js/world-data.js" defer></script>
 <script src="/assets/js/app.js" defer></script>

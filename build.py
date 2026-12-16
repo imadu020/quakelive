@@ -49,7 +49,7 @@ def head(title, desc, path, ld_extra="", noindex=False, feed=None):
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=design16d">
 <script type="application/ld+json">{ld}</script>
 {ld_extra}
 </head>
@@ -96,7 +96,7 @@ def foot():
 <p class="foot-note">{DISCLAIMER}</p>
 <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/safety/">Safety</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/4486e6c2217f417fdb6febfe13bf228f" target="_blank" rel="sponsored noopener">Sponsored</a></p>
 </div></footer>
-<script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/ads.js?v=ads16d" defer></script>
 <script src="/assets/js/quake-core.js" defer></script>
 <script src="/assets/js/world-data.js" defer></script>
 <script src="/assets/js/app.js" defer></script>
@@ -170,18 +170,20 @@ PAGES = {}
 PAGES["index.html"] = page("Earthquakes Today: Live Earthquake Map & Latest Quakes | QuakeLive",
  "Live earthquake map of the latest recorded earthquakes worldwide from USGS — earthquakes today, near-me distances, biggest board, saved places. Free.",
  "/", f"""
-<section class="hero"><p class="kicker">Free · No sign-up · Live USGS data</p>
+<section class="hero">
 <h1>What just shook — <span>and was it near you?</span></h1>
-<p class="lede">Every earthquake USGS has recorded, plotted live on a world map drawn by this site itself — no external map tiles, no clutter. Filter by magnitude and time, tap any event for its depth and official USGS page, and save the places you care about.</p>
+<p class="lede">Live earthquakes from USGS, plotted on the map below. Tap any event for its depth and official page. Free, no account.</p>
 <p class="small"><strong>Honest limitation:</strong> Data: USGS, updated as published; we report recorded events — nobody can predict earthquakes.</p></section>
 {MAP_BLOCK}
 <div class="pulse" data-pulse aria-live="polite"></div>
+<div class="ad-slot" data-slot="native"></div>
 <section><h2>Near me</h2><p>Tap once and see the recorded events closest to you, sorted by real distance (haversine). Your location is never stored.</p>
 <p><button class="btn" type="button" data-near-me>Near me</button></p><div data-near-results aria-live="polite"></div></section>
 {CONTROLS}
 <div class="ad-slot" data-slot="in-content"></div>
 {SAVED_BLOCK}
-<section><h2>Why this one</h2><div class="steps">
+<section><div class="ad-slot leader-slot" data-slot="page-top"></div>
+<h2>Why this one</h2><div class="steps">
 <div class="step"><strong>Live, not scraped</strong>Your browser fetches the official USGS feeds directly — day (M4.5+), week (M2.5+) and month (M4.5+).</div>
 <div class="step"><strong>A map with no tiles</strong>The dotted world map is drawn from a small built-in land outline. It works fast, anywhere, with no third-party map service.</div>
 <div class="step"><strong>No prediction claims</strong>Recorded events only, stated plainly. Anyone claiming to predict earthquakes is not telling the truth.</div>

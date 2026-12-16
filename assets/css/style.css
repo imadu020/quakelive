@@ -225,3 +225,45 @@ canvas[data-map]{width:100%;height:auto;display:block;cursor:crosshair}
 
 /* Mobile overflow guard (11 Dec): third-party ad content (native widget) can inject wider than the viewport (416px at 390) — contain it inside the slot with inner scroll; ad code/keys untouched, desktop unchanged. */
 @media (max-width:760px){.ad-slot{max-width:100%;overflow-x:auto;overflow-y:hidden}.ad-slot iframe,.ad-slot img{max-width:100%}}
+
+/* ===== DESIGN REBUILD 16 Dec 2026 batch7d (Imad: more beautiful, not AI-made) ===== */
+.ad-slot{min-height:0!important;margin:22px auto;text-align:center;max-width:100%}
+.ad-slot:empty{display:none}
+.ad-label{display:none!important}
+.ad-slot.filled .ad-label{display:block!important;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6b7280;text-align:center;margin-bottom:6px}
+.ad-slot .ad-body{display:flex;justify-content:center;overflow-x:auto}
+@media (max-width:760px){.ad-slot.leader-slot{display:none!important}.ad-slot iframe,.ad-slot img{max-width:100%}}
+.eyebrow,.kicker{text-transform:none!important;letter-spacing:0!important;font-size:.95rem!important;font-weight:600}
+.site-head{box-shadow:none!important}
+.head-in{padding-top:10px!important;padding-bottom:10px!important;flex-wrap:nowrap!important}
+.site-head nav{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.site-head nav::-webkit-scrollbar{display:none}
+.site-head nav a{white-space:nowrap;padding:7px 8px!important;font-size:.95rem!important}
+.head-in{gap:14px!important}
+.hero{padding-top:30px!important;padding-bottom:18px!important}
+h1{font-size:clamp(2rem,4.6vw,3.15rem)!important;line-height:1.08!important;letter-spacing:-.02em}
+h1 span{color:inherit!important;background:none!important}
+.lede{font-size:1.08rem!important;max-width:42em}
+.card,.step,.sister-card{box-shadow:none!important}
+.btn{box-shadow:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Identity: a seismograph strip. Ink black, signal red, mono readings,
+   magnitude colours do the talking. No decoration that is not data. */
+:root{--accent:#c81e00;--accent-dark:#8e1500;--ink:#191210}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2{font-weight:850;letter-spacing:-.025em}
+.hero{border-bottom:3px solid #191210;padding-bottom:16px!important;position:relative}
+.hero::after{content:"";display:block;height:22px;margin-top:14px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='22'%3E%3Cpolyline points='0,11 60,11 72,11 80,2 88,20 96,5 104,11 150,11 158,11 166,0 174,22 182,11 240,11' fill='none' stroke='%23c81e00' stroke-width='2.5'/%3E%3C/svg%3E") repeat-x left center}
+.map-wrap{border:2px solid #191210!important;border-radius:10px;overflow:hidden;margin-top:18px}
+.pulse{border:2px solid #191210!important;background:#fff!important;border-radius:10px;font-variant-numeric:tabular-nums}
+.pulse-item,.result-count,.dict-status{font-family:ui-monospace,Menlo,Consolas,monospace}
+.quake-row{border-bottom:1px solid #e8ddd9}
+.mag,.quake-row .m{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800}
+.btn{background:#c81e00!important;color:#fff!important;border-radius:8px;font-weight:750;box-shadow:0 3px 0 #191210!important}
+.btn.ghost{background:#fff!important;color:#191210!important;border:2px solid #191210;box-shadow:none!important}
+.card,.step{border:1.5px solid #191210!important;border-radius:8px;background:#fff}
+.legend{font-size:.92rem}
+.head-in{max-width:1240px!important}.brand{font-size:1.1rem!important}
+@media(max-width:640px){h1{font-size:1.85rem!important}}
