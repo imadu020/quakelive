@@ -267,3 +267,8 @@ h1,h2{font-weight:850;letter-spacing:-.025em}
 .legend{font-size:.92rem}
 .head-in{max-width:1240px!important}.brand{font-size:1.1rem!important}
 @media(max-width:640px){h1{font-size:1.85rem!important}}
+
+/* Rounded human type 18 Dec 2026: Nunito ExtraBold headings and logo,
+   plain body text stays, sentence-case eyebrows, no tracked uppercase. */
+h1,h2,h3,h4,.logo,.brand,.site-title,.hero-title{font-family:"Nunito","Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.12}
+.eyebrow,.kicker{font-family:"Nunito","Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700;letter-spacing:0;text-transform:none;font-style:normal}
