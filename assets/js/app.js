@@ -12,6 +12,7 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function fmtTime(ts) { try { return new Date(ts).toLocaleString(); } catch (e) { return String(ts); } }
+  function fmtUtc(ts) { var d = new Date(ts); function p2(n) { return (n < 10 ? "0" : "") + n; } return p2(d.getUTCHours()) + ":" + p2(d.getUTCMinutes()) + " UTC"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function badge(q) { return '<span class="mag-badge" style="background:' + C.magColor(q.mag) + ";color:" + C.magTextColor(q.mag) + '">M ' + C.fmtMag(q.mag) + "</span>"; }
 
@@ -129,7 +130,7 @@
     if (state.generated) {
       var ageMs = Date.now() - state.generated;
       var stale = ageMs > 3 * 3600 * 1000 ? " · <strong>This feed is older than usual — USGS may be delayed; treat times accordingly.</strong>" : "";
-      s.innerHTML = "Data: USGS · published " + esc(fmtTime(state.generated)) + " (" + esc(C.fmtAgo(state.generated)) + ") · fetched " + esc(fmtTime(state.fetchedAt)) + " · auto-refreshes every 5 minutes" + stale;
+      s.innerHTML = "USGS updated " + esc(fmtUtc(state.generated)) + " (" + esc(C.fmtAgo(state.generated)) + ") · fetched " + esc(fmtUtc(state.fetchedAt)) + " · auto-refreshes every 5 minutes" + stale;
     }
     return s;
   }
@@ -179,7 +180,6 @@
       var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
       a.download = "quakelive-recorded-earthquakes.csv"; document.body.appendChild(a); a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
-      if (window.noteGenuineDownload) window.noteGenuineDownload();
     });
     initEnergy();
     if ($("[data-map]") && !$("[data-quake-list]")) drawMap(C.filterQuakes(state.quakes, { minMag: state.minMag }));
@@ -300,7 +300,6 @@
       var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
       a.download = "quakelive-recorded-earthquakes.csv"; document.body.appendChild(a); a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
-      if (window.noteGenuineDownload) window.noteGenuineDownload();
     });
     initEnergy();
     if ($("[data-map]") || $("[data-biggest]") || $("[data-near-results]") || $("[data-significant]")) { load(); renderSignificant(); setInterval(load, 300000); }

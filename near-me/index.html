@@ -33,7 +33,7 @@
 <body data-feed="week">
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-head"><div class="head-in">
-<a class="brand" href="/"><img class="logo-mark" src="/assets/img/logo.svg" alt="" width="38" height="38">Quake<span>Live</span></a>
+<a class="brand" href="/"><img class="logo-mark" src="/assets/img/logo.svg" alt="QuakeLive logo" width="38" height="38">Quake<span>Live</span></a>
 <nav><a href="/">Live Map</a><a href="/today/">Today</a><a href="/biggest/">Biggest</a><a href="/near-me/">Near Me</a><a href="/magnitude/">Magnitude Guide</a><a href="/energy-calculator/">Energy Calculator</a><a href="/largest-earthquakes/">Largest Ever</a><a href="/safety/">Safety</a><a href="/faq/">FAQ</a><a href="/about/">About</a></nav>
 </div></header>
 <main id="main" tabindex="-1">
@@ -42,14 +42,15 @@
 <section class="hero"><p class="kicker">Near me · No location stored</p><h1>Earthquakes <span>near you</span></h1>
 <p class="lede">Tap the button, share your location with your browser once, and see the week's recorded events sorted by distance from you. Nothing is stored and nothing is sent anywhere — the sorting happens on your device.</p></section>
 
-<div class="map-wrap"><canvas data-map width="1080" height="540" aria-label="World map of recorded earthquakes"></canvas></div>
+<div class="map-wrap"><canvas data-map width="1080" height="540" role="img" aria-label="World map of recorded earthquakes. The event list below is the keyboard and screen-reader alternative to this map."></canvas></div>
 <div class="legend"><span><span class="dot" style="background:#F9A825"></span>Under 4.5 / minor</span><span><span class="dot" style="background:#FB8C00"></span>4.5–5.4</span><span><span class="dot" style="background:#DD2C00"></span>5.5–6.4</span><span><span class="dot" style="background:#B71C1C"></span>6.5–7.4</span><span><span class="dot" style="background:#6A1B9A"></span>7.5+</span><span class="small">Map: self-drawn dotted world outline — no external map tiles.</span></div>
 <p class="dict-status" data-status role="status">Loading live data from USGS…</p>
+<p class="small">Coverage gap, honestly: USGS global feeds can miss small Europe/Mediterranean quakes that the regional <a href="https://www.emsc-csem.org/" target="_blank" rel="noopener">EMSC</a> network records — for small local shaking there, check EMSC as well.</p>
 <noscript><p class="no-results">QuakeLive needs JavaScript to fetch live data from USGS — with JavaScript off, no events can be shown.</p></noscript>
 
 <p><button class="btn" type="button" data-near-me>Near me</button></p><div data-near-results aria-live="polite"></div>
-<div class="detail" data-detail><h2>Earthquake details</h2><p>Select any event in the near-you list — or click near it on the map — to see its magnitude, place, local time, depth, tsunami flag and the official USGS event page.</p></div>
-<div class="ad-slot" data-slot="page-mid"></div>
+<div class="detail" data-detail aria-live="polite"><h2>Earthquake details</h2><p>Select any event in the near-you list — or click near it on the map — to see its magnitude, place, local time, depth, tsunami flag and the official USGS event page.</p></div>
+<div class="ad-slot" data-slot="native"></div>
 
 <section><h2>Saved places — latest near my places</h2>
 <p>Save a place once and QuakeLive re-checks the live feed for the latest event near it, every time you visit. Places are stored only in this browser (localStorage) — nothing is uploaded.</p>
@@ -69,10 +70,10 @@
 <footer class="site-foot"><div class="site-foot-in">
 <p><strong>QuakeLive</strong> — what just shook, and near you. Live data from USGS, checked 11 December 2026.</p>
 <p class="foot-note">QuakeLive reports earthquakes already recorded and published by the U.S. Geological Survey (USGS). It does not predict earthquakes — nobody can. Times, magnitudes and locations are USGS figures and may be revised by USGS after first publication.</p>
-<p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/safety/">Safety</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/4486e6c2217f417fdb6febfe13bf228f" target="_blank" rel="sponsored noopener">Sponsored</a></p>
+<p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/safety/">Safety</a> · <a href="/#all-our-websites">All our websites</a></p>
 </div></footer>
-<script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/ads.js?v=ads20dec" defer></script>
 <script src="/assets/js/quake-core.js" defer></script>
 <script src="/assets/js/world-data.js" defer></script>
-<script src="/assets/js/app.js" defer></script>
+<script src="/assets/js/app.js?v=20dec" defer></script>
 </body></html>
