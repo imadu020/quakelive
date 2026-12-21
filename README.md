@@ -14,5 +14,9 @@ Live earthquake map & explorer — https://quakelive.pages.dev (assumed, launch 
   map-picked points) that re-check the week feed.
 - **Honesty:** reports recorded events only — nobody can predict earthquakes,
   stated on the homepage and in the footer.
+- **Guides:** [Felt an earthquake but not on the map?](https://quakelive.pages.dev/why-magnitude-changes/)
+  (feed thresholds, publication delay, magnitude revision, tsunami flag) ·
+  [Magnitude guide](https://quakelive.pages.dev/magnitude/) ·
+  [Safety](https://quakelive.pages.dev/safety/)
 - **Build:** `python3 build.py` · **Tests:** `node tests/quake.test.mjs` and
   `node tests/ads.test.mjs` (42 tests) · Colour #DD2C00 on white.

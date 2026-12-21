@@ -7,8 +7,8 @@ no external tiles, no CDN map libraries. Reports recorded events only."""
 import json, os, re
 BASE = "https://quakelive.pages.dev"
 ROOT = os.path.dirname(os.path.abspath(__file__))
-CHECKED = "11 December 2026"
-BUILD_DATE = "2026-12-11"
+CHECKED = "21 December 2026"
+BUILD_DATE = "2026-12-21"
 NAV = [("Live Map", "/"), ("Today", "/today/"), ("Biggest", "/biggest/"), ("Near Me", "/near-me/"),
        ("Magnitude Guide", "/magnitude/"), ("Energy Calculator", "/energy-calculator/"),
        ("Largest Ever", "/largest-earthquakes/"), ("Safety", "/safety/"), ("FAQ", "/faq/"), ("About", "/about/")]
@@ -166,6 +166,7 @@ FAQS = [
  ("Can QuakeLive predict earthquakes?", "No — and neither can anyone else. No scientist, agency or website can predict the time, place and magnitude of a future earthquake. QuakeLive reports earthquakes that have already been recorded by USGS instruments, and says so on every page."),
  ("Why did a magnitude change after I first saw it?", "USGS routinely revises magnitudes, depths and locations as more seismometer data arrives. The figure here is the latest USGS figure at the moment the feed was fetched."),
  ("What does the tsunami flag mean?", "USGS sets a tsunami flag on some events where its systems indicate a possible tsunami. It is a flag to check official local warnings — follow your local authorities and official tsunami warning centres for instructions, not this website."),
+ ("I felt an earthquake — why is it not on the map?", "Usually one of three reasons: it happened minutes ago and USGS has not published it yet (most events appear within about 30 minutes); it was smaller than the feed threshold (today M2.5+, past week about M2.5+, day/month boards M4.5+), so only your national or regional network recorded it; or, in Europe and the Mediterranean, the regional EMSC network has it and the USGS global feed missed it. The felt-but-not-listed guide walks through each case."),
  ("Does 'Near me' track me?", "No. Your location is requested only when you tap the Near me button, is used in your browser only to sort recorded events by distance, and is never stored or sent anywhere by this site."),
  ("Is QuakeLive free?", "Yes — completely free, no account, no sign-up."),
 ]
@@ -185,7 +186,7 @@ PAGES["index.html"] = page("Earthquakes Today: Live Map & Latest Quakes | QuakeL
 <p><button class="btn" type="button" data-near-me>Near me</button></p><div data-near-results aria-live="polite"></div></section>
 {CONTROLS}
 {SAVED_BLOCK}
-<section><div class="ad-slot leader-slot" data-slot="page-top"></div>
+<section>
 <h2>Why this one</h2><div class="steps">
 <div class="step"><strong>Live, not scraped</strong>Your browser fetches the official USGS feeds directly — day (M4.5+), week (M2.5+) and month (M4.5+).</div>
 <div class="step"><strong>A map with no tiles</strong>The dotted world map is drawn from a small built-in land outline. It works fast, anywhere, with no third-party map service.</div>
@@ -197,6 +198,7 @@ PAGES["index.html"] = page("Earthquakes Today: Live Map & Latest Quakes | QuakeL
 <div class="step"><strong><a href="/near-me/">Earthquake near me</a></strong>The recorded events closest to you this week, sorted by real distance.</div>
 <div class="step"><strong><a href="/biggest/">Biggest this month</a></strong>The largest recorded earthquakes of the past month, ranked live.</div>
 <div class="step"><strong><a href="/energy-calculator/">Magnitude energy calculator</a></strong>How much more energy does an M7 release than an M6? Compare any two magnitudes.</div>
+<div class="step"><strong><a href="/why-magnitude-changes/">Felt it, but not listed?</a></strong>Why a quake you felt may not be on the map yet — and why magnitudes change after first publication.</div>
 </div></section>
 <section><h2>Questions, answered honestly</h2>{faq_html(FAQS)}</section>
 """, faq_ld(FAQS) + app_ld("QuakeLive", "/"), feed="day")
@@ -268,7 +270,7 @@ PAGES["today/index.html"] = page("Earthquakes Today — Latest in the Last 24 Ho
 <div class="ad-slot" data-slot="native"></div>
 <section><h2>Latest earthquakes today</h2><p>Newest first by default. Search by place name — try a country or region — filter by minimum magnitude, or sort largest first. Tap any event for depth, local time and its official USGS page.</p></section>
 {CONTROLS_TODAY}
-<section><h2>Near you, or bigger?</h2><p>For distances from your own location see <a href="/near-me/">earthquake near me</a>; for the past month see the <a href="/biggest/">biggest earthquakes this month</a>; for what the numbers mean see the <a href="/magnitude/">magnitude guide</a>.</p></section>
+<section><h2>Near you, or bigger?</h2><p>For distances from your own location see <a href="/near-me/">earthquake near me</a>; for the past month see the <a href="/biggest/">biggest earthquakes this month</a>; for what the numbers mean see the <a href="/magnitude/">magnitude guide</a>. Felt shaking that is not listed here? <a href="/why-magnitude-changes/">Why a felt quake may not be on the map</a> explains thresholds and publication delay.</p></section>
 <section><h2>Questions about today</h2>{faq_html(TODAY_FAQS)}</section>
 """, faq_ld(TODAY_FAQS) + app_ld("QuakeLive Earthquakes Today", "/today/"), feed="day25")
 
@@ -335,6 +337,65 @@ PAGES["safety/index.html"] = page("Earthquake Safety Basics — Drop, Cover, Hol
 <h2>A basic kit</h2><p>Water and food for three days, a torch, a battery or hand-crank radio, first aid, essential medicines, phone charging bank, and copies of key documents. Store it where you can reach it in the dark.</p>
 <p class="small">This page is general information based on standard public guidance (the Drop, Cover, Hold On protocol used by USGS and emergency agencies). Always follow instructions from your local authorities during a real event.</p></section>
 """)
+
+WHY_FAQS = [
+ ("Why did the magnitude change after I first saw it?", "Early magnitudes are automatic estimates from the first stations to report. As more stations report and seismologists review the data, USGS revises the number — a change of 0.1–0.3 is normal and does not mean the earthquake grew or shrank. The earthquake did not change; the measurement improved."),
+ ("I felt an earthquake but it is not on the map — why?", "Three usual reasons. Timing: USGS publishes most events within about 30 minutes, so a quake minutes ago may not be listed yet. Size: QuakeLive's feeds start at M2.5 (today and past week) and M4.5 (day and month boards), and USGS itself says events under about M4.5 outside the US can be hard for its global network to locate — your national network records far smaller local quakes. Region: in Europe and the Mediterranean the regional EMSC network often has small events the USGS global feed misses."),
+ ("Why did an earthquake disappear from the map?", "Occasionally an automatic solution turns out to be wrong — a false event, or one earthquake split into two solutions — and USGS deletes it after review. The event's USGS page notes the deletion. A disappearance is a correction, not a cover-up."),
+ ("What does the tsunami flag mean — is it a warning?", "No. The flag means USGS systems indicate a possible tsunami for that event; it is a prompt to check official warnings, not a warning itself. Follow your local authorities and official tsunami warning centres. Near the coast after strong or long shaking, move to high ground without waiting for any website."),
+ ("Can earthquakes be predicted?", "No. No method can predict the time, place and size of an earthquake, and QuakeLive makes no prediction claims — it shows earthquakes that have already happened, from USGS data. For warnings, follow your official meteorological and tsunami centres."),
+]
+PAGES["why-magnitude-changes/index.html"] = page("Felt an Earthquake but Not on the Map? Why Magnitudes Change | QuakeLive",
+ "Felt shaking but nothing is listed? Feed thresholds (M2.5+/M4.5+), publication delay, regional networks and deleted events explained — plus why USGS magnitudes get revised.",
+ "/why-magnitude-changes/", f"""
+<section class="hero"><p class="kicker">Felt it, but not listed? · USGS data, explained</p>
+<h1>Why the quake you felt <span>may not be on the map</span></h1>
+<p class="lede"><strong>Answer in 10 seconds:</strong> a felt quake is usually missing for one of three reasons — it happened minutes ago (USGS publishes most events within about 30 minutes), it was below the feed threshold (today and past week M2.5+, day/month boards M4.5+), or a regional network recorded it and the global feed did not. And a magnitude that moves by 0.1–0.3 after first publication is normal revision, not the earthquake changing.</p>
+<p class="small">✓ Free · ✓ No sign-up · ✓ Live USGS data · ✓ No prediction claims — ever</p></section>
+<section><h2>Pick your situation</h2>
+<div class="controls"><label class="fld">What happened?<select data-felt-situation>
+<option value="just-felt" selected>I felt shaking minutes ago — nothing listed</option>
+<option value="small-local">It felt small and local, earlier today</option>
+<option value="europe">I am in Europe / the Mediterranean</option>
+<option value="disappeared">An event was listed, then disappeared</option>
+<option value="changed">The magnitude changed after I first saw it</option>
+<option value="tsunami">The event has a tsunami flag</option>
+</select></label></div>
+<div class="detail" data-felt-out aria-live="polite"></div>
+<p><button class="btn ghost" type="button" data-felt-copy>Copy this checklist</button></p>
+<noscript><p class="small">The picker needs JavaScript; every case is also answered in the sections below.</p></noscript></section>
+<div class="ad-slot" data-slot="native"></div>
+<section><h2>What each QuakeLive board can and cannot show</h2>
+<table class="data"><thead><tr><th>Board</th><th>USGS feed</th><th>Smallest shown</th><th>So it misses</th></tr></thead><tbody>
+<tr><td><a href="/today/">Earthquakes today</a></td><td>Past 24 hours</td><td>M2.5</td><td>Anything smaller, however close</td></tr>
+<tr><td><a href="/near-me/">Near me</a></td><td>Past week</td><td>About M2.5</td><td>Small local quakes under M2.5</td></tr>
+<tr><td><a href="/">Live map (day)</a> / <a href="/biggest/">Biggest</a></td><td>Past day / month</td><td>M4.5</td><td>Everything under M4.5</td></tr>
+</tbody></table>
+<p>USGS says the same about its own map: it is not a complete list of all earthquakes, events under about M4.5 outside the US can be difficult for the global network to locate, and regional networks record smaller quakes in their area — often without sharing them with the global catalogue. A shallow M3 under your town can rattle windows and still never reach a global M2.5+ feed if no contributing network reports it; depth and distance decide what you feel, which the <a href="/magnitude/">magnitude guide</a> explains.</p>
+<h2>What to check, in order</h2><ul class="notes">
+<li><strong>Wait and refresh.</strong> If it was minutes ago, give USGS up to about 30 minutes, then re-check <a href="/today/">earthquakes today</a> and search your place name.</li>
+<li><strong>Check the right board.</strong> A small quake will never appear on the M4.5+ day board; the M2.5+ today and near-me boards are the ones to search.</li>
+<li><strong>Check your regional network.</strong> Europe/Mediterranean: <a href="https://www.emsc-csem.org/" target="_blank" rel="noopener">EMSC</a>. Elsewhere, your national meteorological or geological agency records the small local events global feeds miss.</li>
+<li><strong>Report what you felt.</strong> USGS's Did You Feel It? collects felt reports that map real shaking intensity — your report helps even when the event is small.</li>
+<li><strong>Stay safe first.</strong> If shaking starts again: <a href="/safety/">Drop, Cover, Hold On</a>. Near the coast after strong or long shaking, move to high ground and follow official warnings — do not wait for a website.</li></ul>
+<h2>How a magnitude gets revised</h2><p>The first number is an automatic estimate from the nearest stations, published within minutes. More stations, a better depth estimate and human review refine it, so 6.1 becoming 6.3 an hour later is the measurement improving. Every QuakeLive board always shows the latest USGS figure at the moment the feed was fetched. Occasionally an automatic event is simply wrong — a false detection, or one earthquake split into two solutions — and USGS deletes it after review; that is why an event can disappear.</p>
+<h2>The tsunami flag is not a warning</h2><p>USGS sets the flag where its systems indicate a possible tsunami. It tells you to check official local warnings and tsunami warning centres — it is not itself a warning, and the absence of a flag is not an all-clear. Official instructions always win over anything on this page.</p></section>
+<section><h2>Questions, answered</h2>{faq_html(WHY_FAQS)}</section>
+<script>
+(function(){{var C={{
+"just-felt":["Probably not published yet","USGS publishes most events within about 30 minutes of occurrence. Wait, then refresh Earthquakes today (M2.5+) and search your place name. If strong shaking returns, Drop, Cover, Hold On — safety first, map second."],
+"small-local":["Probably below the feed threshold","Today and Near me start at M2.5; the day and month boards at M4.5. A shallow small quake under your town can be felt clearly and still sit under every global threshold. Your national agency's local network is the record that will have it."],
+"europe":["Check EMSC as well","USGS global feeds can miss small Europe/Mediterranean quakes that the regional EMSC network records. If QuakeLive shows nothing, EMSC is the next check, then your national agency."],
+"disappeared":["A corrected automatic event","Automatic systems occasionally publish a false event, or split one earthquake into two solutions. Seismologists delete those after review and the USGS event page notes the deletion. The shaking you felt may still have been real — check the remaining event for your area."],
+"changed":["Normal revision","First magnitudes are automatic estimates; more stations and human review refine them. A shift of 0.1-0.3 is normal. QuakeLive always shows the latest USGS figure."],
+"tsunami":["Flag, not warning","The flag means a possible tsunami is indicated for that event — check official local warnings and tsunami warning centres now. Near the coast after strong or long shaking, move to high ground without waiting for any website."]}};
+var sel=document.querySelector("[data-felt-situation]"),out=document.querySelector("[data-felt-out]"),btn=document.querySelector("[data-felt-copy]");
+function show(){{var v=C[sel.value];out.innerHTML="<h2>"+v[0]+"</h2><p>"+v[1]+"</p>";}}
+sel.addEventListener("change",show);show();
+btn.addEventListener("click",function(){{var v=C[sel.value];var t=v[0]+": "+v[1]+" (QuakeLive felt-but-not-listed guide)";if(navigator.clipboard){{navigator.clipboard.writeText(t);btn.textContent="Copied";}}}});
+}})();
+</script>
+""", faq_ld(WHY_FAQS))
 
 PAGES["faq/index.html"] = page("QuakeLive FAQ — Data, Prediction Claims, Privacy",
  "Answers about QuakeLive: where the data comes from, why nobody can predict earthquakes, how Near me handles your location, and the tsunami flag.",
